@@ -18,6 +18,7 @@ N_PRODUCTS = 30
 N_OTHER_SALE_ATTEMPTS = 6_000
 N_CAMPAIGN_SENDS = 7_000
 N_REVIEWS = 2_500
+REVIEW_TEXT_MISMATCH_RATE = 0.15
 N_WEBSITE_VISITS = 10_000
 
 CATEGORIES = ["Skincare", "Fitness", "Home", "Accessories", "Wellness"]
@@ -180,6 +181,7 @@ CAMPAIGNS: list[Campaign] = [
 
 
 rng = random.Random(SEED)
+review_text_rng = random.Random(SEED + 1)
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 TOTAL_DAYS = (END_DATE - START_DATE).days + 1
 
@@ -761,23 +763,23 @@ typos = {
 }
 
 
-def vary_review_text(text: str) -> str:
-    if rng.random() < 0.24:
-        text += " " + rng.choice(extra_comments)
-    if rng.random() < 0.16:
+def vary_review_text(text: str, random_source: random.Random = rng) -> str:
+    if random_source.random() < 0.24:
+        text += " " + random_source.choice(extra_comments)
+    if random_source.random() < 0.16:
         for correct, typo in typos.items():
             if correct in text.lower():
                 text = text.replace(correct, typo, 1)
                 break
-    if rng.random() < 0.20:
+    if random_source.random() < 0.20:
         text = text.translate(str.maketrans("", "", string.punctuation))
-    style = rng.random()
+    style = random_source.random()
     if style < 0.12:
         text = text.lower()
     elif style < 0.17:
         text = text.upper()
     elif style < 0.23:
-        text = text.rstrip(".") + rng.choice(["!!", "...", "??"])
+        text = text.rstrip(".") + random_source.choice(["!!", "...", "??"])
     return text
 
 
@@ -793,10 +795,20 @@ for i, sale in enumerate(review_sales, start=1):
         rating = rng.choice([1, 5])
     else:
         rating = max(1, min(5, round(rating_score)))
+    text_rating = rating
+    if rating <= 2 and review_text_rng.random() < REVIEW_TEXT_MISMATCH_RATE:
+        text_rating = review_text_rng.choices([3, 4], weights=[2, 1])[0]
+    elif rating >= 4 and review_text_rng.random() < REVIEW_TEXT_MISMATCH_RATE:
+        text_rating = review_text_rng.choices([3, 2], weights=[2, 1])[0]
     max_review_lag = (END_DATE - sale["date"]).days
     review_date = sale["date"] + timedelta(
         days=rng.randint(0, min(180, max_review_lag))
     )
+    review_text = vary_review_text(rng.choice(review_texts[rating]))
+    if text_rating != rating:
+        review_text = vary_review_text(
+            review_text_rng.choice(review_texts[text_rating]), review_text_rng
+        )
     review_rows.append(
         {
             "review_id": f"R{i:06d}",
@@ -805,7 +817,7 @@ for i, sale in enumerate(review_sales, start=1):
             "product_id": product["product_id"],
             "product_name": product["product_name"],
             "rating": rating,
-            "review_text": vary_review_text(rng.choice(review_texts[rating])),
+            "review_text": review_text,
             "review_date": review_date,
         }
     )
