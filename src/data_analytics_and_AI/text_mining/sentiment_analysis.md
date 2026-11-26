@@ -37,8 +37,6 @@ for text in ["I love it!", "Awful and expensive.", "Not good."]:
     print(text, "->", sentiment_rule(text))
 ```
 
-This uses lists, a function, a loop, and conditions from the [Python crash course](../preparing_data/python_crash_course.md). Here, `.lower()` lowercases a Python string, `.replace(...)` replaces some characters, and `.split()` splits it on whitespace. The punctuation handling is deliberately basic.
-
 ### Exercise: break the rule
 
 Before running the function, predict its output for each sentence:
@@ -71,7 +69,9 @@ A classifier needs examples **and labels**. We already have star ratings, so we'
 | 3 stars | Left out of this exercise |
 | 4 or 5 stars | `positive` |
 
-Three-star reviews can be mixed, neutral, or mildly positive or negative. We're leaving them out to keep our first model simple, **not because they don't matter**.
+Three-star reviews can be mixed, neutral, or mildly positive or negative. We're leaving them out to keep our first model simple.
+
+The star rating is only a proxy for the wording: a low-rated review can praise part of a product, and a high-rated review can mention a problem. These imperfect labels make the task more like real customer feedback.
 
 ### Example
 
@@ -194,9 +194,7 @@ model_data = (
 X = model_data["review_text"].to_list()
 y = model_data["sentiment"].to_list()
 
-X_train, X_test, y_train, y_test = train_test_split(
-    X, y, test_size=0.25, random_state=42, stratify=y
-)
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25)
 
 model = Pipeline([
     ("words", CountVectorizer()),
@@ -208,15 +206,9 @@ print(f"Training reviews: {len(X_train)}")
 print(f"Test reviews: {len(X_test)}")
 ```
 
-The dataset repeats review wording. `text_key` ignores case, punctuation, and extra whitespace so we can remove those duplicates before splitting. The model still receives the original text. This makes the test more useful than testing on copies of training reviews, although similar sentences remain.
-
-`random_state=42` makes the split repeatable, and `stratify=y` keeps approximately the same label proportions in training and testing. Removing duplicates also changes the positive share from about 71.5% to 61.5%, so the test baseline differs from the earlier exercise.
-
-The `Pipeline` learns the vocabulary **only from training reviews**, then uses that vocabulary for test reviews. This avoids letting test data influence the features we learn.
-
 !!! warning "Keep the answer out of the features"
 
-    Our label comes from `rating`. Feeding `rating` into the model would give away the answer. Here, the **only input is the review text**: no rating, customer ID, or product ID.
+    Our label comes from `rating`. Feeding `rating` into the model would give away the answer.
 
 ## Evaluate the classifier
 
@@ -272,8 +264,10 @@ test_results = pl.DataFrame({
 })
 
 mistakes = test_results.filter(pl.col("actual") != pl.col("predicted"))
-print(mistakes)
-print(mistakes[0, "review_text"])
+if mistakes.is_empty():
+    print("No misclassified reviews in this split.")
+else:
+    print(mistakes.head(5))
 ```
 
 - Is this mistakean obvious failure, or could the label be debatable?

@@ -33,7 +33,10 @@ nav = [
       { "Text mining with an LLM" = "data_analytics_and_AI/text_mining/llm_activity.md" },
     ] },
     { "Presenting data and ethical issues" = [
-      { "Other" = "data_analytics_and_AI/presenting_data_and_ethical_issues/other.md" },
+      { "Data visualization principles" = "data_analytics_and_AI/presenting_data_and_ethical_issues/data_visualization_principles.md" },
+      { "Data visualization exercises" = "data_analytics_and_AI/presenting_data_and_ethical_issues/data_visualization_exercises.md" },
+      { "Data visualization caveats" = "data_analytics_and_AI/presenting_data_and_ethical_issues/data_visualization_caveats.md" },
+      { "Ethical issues" = "data_analytics_and_AI/presenting_data_and_ethical_issues/ethical_issues.md" },
     ] },
     { "Group projects" = [
       { "Other" = "data_analytics_and_AI/group_projects/other.md" },

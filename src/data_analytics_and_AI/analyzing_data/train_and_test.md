@@ -96,6 +96,12 @@ model.fit(X_train, y_train)
 
 ## Evaluation metrics
 
+- TP = true positive
+- TN = true negative
+- FP = false positive
+- FN = false negative
+
+
 === "Accuracy"
 
     $$
@@ -203,12 +209,8 @@ from sklearn.tree import DecisionTreeClassifier
 
 models = {
     "Logistic regression": LogisticRegression(max_iter=1000),
-    "Decision tree": DecisionTreeClassifier(
-        max_depth=5, min_samples_leaf=20, random_state=42
-    ),
-    "Random forest": RandomForestClassifier(
-        n_estimators=200, min_samples_leaf=5, random_state=42
-    ),
+    "Decision tree": DecisionTreeClassifier(max_depth=5, min_samples_leaf=20),
+    "Random forest": RandomForestClassifier(n_estimators=200, min_samples_leaf=5),
     "K-nearest neighbors": KNeighborsClassifier(n_neighbors=5),
 }
 

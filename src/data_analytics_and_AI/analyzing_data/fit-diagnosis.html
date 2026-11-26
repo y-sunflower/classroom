@@ -380,17 +380,16 @@
         if (item.kind === "metrics")
           return table(
             "Diagnose the deep tree.",
-            ["Model", "Training accuracy", "Validation accuracy"],
+            ["Model", "Training accuracy", "Testing accuracy"],
             [
               ["Majority baseline", "50.0%", "50.0%"],
               ["Deep tree", "99.8%", "68.2%"],
-              ["Shallower tree", "83.6%", "82.9%"],
             ],
           );
         return (
           table(
             "Predictions for the same three unseen customers",
-            ["Customer", "Original training set", "10% replaced"],
+            ["Customer", "Original prediction", "Prediction with 10% replaced"],
             [
               ["Alex", "€42", "€110"],
               ["Sam", "€135", "€64"],
@@ -399,7 +398,7 @@
           ) +
           table(
             "Evaluation of each version (MAE; lower is better)",
-            ["Dataset", "Original training set", "10% replaced"],
+            ["Dataset", "Original prediction", "Prediction with 10% replaced"],
             [
               ["Training MAE", "€0", "€0"],
               ["Validation MAE", "€32", "€35"],

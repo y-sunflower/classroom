@@ -90,9 +90,11 @@ Then open a terminal and run:
 uv run streamlit run app.py
 ```
 
+### Exercise
+
 Change the code in `app.py` so that instead of asking for the name, it asks for the age. Use `st.number_input()` instead of `st.text_input()`. The code should display a different message depending on whether user is more than 20 yo or not.
 
-### Integrate our model
+## Integrate our model
 
 Let's replace the toy app with one that asks for a customer's details and uses our saved model. Continue editing the `app.py` from the previous section. Add each part below in order.
 
@@ -108,10 +110,9 @@ import numpy as np
 import streamlit as st
 ```
 
-Load the model once and let Streamlit keep it ready while the app reruns after a user changes an input:
+Load the model once:
 
 ```py
-#@st.cache_resource
 def load_model():
     model_path = Path(__file__).with_name("exercise_model.joblib")
     return joblib.load(model_path)
@@ -141,7 +142,7 @@ discount_choice = st.selectbox("Used a discount?", ["No", "Yes"])
 
 #### Pass the inputs to the model
 
-The model expects the features in the same order used during training. Add a button and arrange the selected values in that order. `dtype=object` allows the array to contain both text and numbers.
+The model expects the features in the same order used during training. Add a button and arrange the selected values in that order.
 
 ```py
 if st.button("Predict churn", type="primary"):

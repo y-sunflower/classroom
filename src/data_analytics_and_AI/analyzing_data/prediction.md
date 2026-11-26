@@ -2,7 +2,7 @@
 icon: lucide/brain-circuit
 ---
 
-## Question to a model
+## Question to model
 
 In marketing, many questions look like this:
 
@@ -166,7 +166,7 @@ K-nearest neighbors looks at the most similar examples nearby. Change the number
 
 ### Exercise
 
-Use the K-nearest neighbors playground to predict the same point with K = 1, K = 7, and K = 15. Record the predicted purchase likelihood each time. Which result changes the most when you move the point slightly, and what does that tell you about the choice of K?
+Use the K-nearest neighbors playground to predict the same point with K = 1, K = 7, and K = 15. Which result changes the most when you move the point slightly, and what does that tell you about the choice of K?
 
 ??? question "Answer"
 
@@ -178,29 +178,6 @@ A model should learn patterns that also work for **new examples**. This ability 
 
 <iframe title="Visual comparison of underfitting, a good fit, and overfitting" src="./fitting-comparison.html" width="100%" height="470" style="border: none"></iframe>
 
-=== "Underfitting"
-
-    **The model misses the pattern.** A straight line cannot capture every curved relationship. A tree that can ask only one question may miss useful combinations of customer behaviors.
-
-    - **Typical signal:** errors are high on both training and unseen data, compared with a useful baseline or the task's requirements.
-    - **Why it happens:** the model is too restricted, useful features are missing, or training has stopped too early.
-    - **What to try:** add useful features, allow more model complexity, or train longer if learning has not finished. More rows alone may not fix a model that cannot represent the pattern.
-
-=== "Good fit (normal)"
-
-    **The model captures the pattern without chasing every dot.** Some variation is noise: random differences that the available features cannot explain. A useful model can leave training errors and still make good predictions.
-
-    - **Typical signal:** errors are low enough for the task on both training and unseen data, with a reasonably small gap.
-    - **What matters:** the model improves on a relevant baseline and works on examples that represent future use.
-    - **Keep in mind:** similar training and unseen errors are not enough by themselves. Both could be equally bad!
-
-=== "Overfitting"
-
-    **The model learns details that do not generalize.** It follows chance fluctuations or unusual training examples as though they were reliable patterns. A very deep tree or K-nearest neighbors with K = 1 can do this.
-
-    - **Typical signal:** very low training error, but substantially higher error on unseen data. This difference is the **generalization gap**.
-    - **What to try:** simplify the model, limit tree depth, increase K, or add regularization (a penalty that discourages overly complex fits). More representative training examples can also help.
-    - **Keep in mind:** complexity alone does not prove overfitting. Check how the model performs on unseen examples.
 
 ## Exercises
 

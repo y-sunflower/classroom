@@ -20,8 +20,6 @@ The classifier has only two possible answers. For the LLM activity, we'll allow 
 | `negative` | The reviewer expresses clear overall dissatisfaction. |
 | `mixed_or_unclear` | There are substantial positive and negative opinions without a clear overall conclusion, or not enough information to decide. |
 
-`mixed_or_unclear` combines two different situations to keep the exercise manageable. A real team might separate them. What matters here is having a definition we can apply consistently.
-
 !!! question
 
     If two people disagree about a label, how should we decide whether the model is wrong?

@@ -62,8 +62,8 @@ joseph@ysunflower.com
 
 - Data visualization: how to communicate the message considering the target and the channel
 - Data storytelling: define and communicate your storyline
-- Practical exercises with predictive marketing use cases: price prediction, consumer segmentation, recommendation, personalization
-- Ethical issues with data and AI: bias, transparency, privacy
+- Practical exercises with marketing campaign data and Matplotlib
+- Ethical issues with data and AI: privacy, targeting, and fairness
 
 [Go to materials of this session](presenting_data_and_ethical_issues/other.md){ .md-button .md-button--primary }
 

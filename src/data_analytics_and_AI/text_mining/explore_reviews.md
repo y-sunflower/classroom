@@ -6,7 +6,7 @@ We already know how to work with prices, clicks, and customer characteristics. B
 
 > *"Love the product. The packaging though... why does a tiny bottle need this much plastic?"* Customer A
 
-Looking at the average rating doesn't necessarily tell the whole story. The customer can like the product **and** have a problem with its packaging. Those are two different things we could act on.
+Looking at the average rating doesn't necessarily tell the whole story. The customer can like the product **and** have a problem with its packaging.
 
 **Text mining** means extracting useful information from text: reviews, survey answers, support messages, social media posts, etc. Here we'll use customer reviews to figure out what people talk about, how they feel, and what a marketing team could do with that information.
 
@@ -21,13 +21,13 @@ Looking at the average rating doesn't necessarily tell the whole story. The cust
 
 ## Dataset
 
-We'll reuse a product reviews dataset. One row is one review of a purchased product. For this session, the most useful columns are `review_id`, `product_name`, `rating`, and `review_text`.
+We'll reuse a product reviews dataset. One row is one review of a purchased product.
 
-<csv-table src="../data/product_reviews.csv" caption="Customer reviews" page-size="6" download="product_reviews.csv"></csv-table>
+<csv-table src="../data/product_reviews_text_mining.csv" caption="Customer reviews" page-size="6" download="product_reviews.csv"></csv-table>
 
 - Click **Download data** in the table above and save `product_reviews.csv` in your Positron project folder.
 - Create a file called `text_mining.py`.
-- If needed, install the packages from the Positron terminal:
+- **If needed**, install the packages from the Terminal:
 
 ```sh
 uv add polars scikit-learn
@@ -53,7 +53,7 @@ for review in reviews.sample(5).to_dicts():
 
 ## Prepare a text column
 
-`"LOVE"`, `"Love"`, and `"love"` are different strings. For counting words, we probably want to treat them as the same word.
+`"LOVE"`, `"Love"`, and `"love"` are differents. For counting words, we probably want to treat them as the same word.
 
 Polars has a [`.str` namespace](https://docs.pola.rs/api/python/stable/reference/expressions/string.html) for operations on text. We'll start with `.str.to_lowercase()` and `.str.strip_chars()`, which removes whitespace at the beginning and end.
 
@@ -78,7 +78,7 @@ examples = pl.DataFrame({
     "review_text": ["  LOVE IT!!!  ", "Not good.", "Good, but too expensive."]
 })
 
-# TODO: create text_clean and print both columns
+# TODO: create a "text_clean" column with cleaned reviews
 ```
 
 What information would disappear if we also deleted punctuation? What would happen if we deleted the word `"not"`?
@@ -108,7 +108,7 @@ for text in packaging_reviews["review_text"].sample(5):
 
 ### Exercise
 
-Find reviews that mention either `"price"` **or** `"expensive"`. Create one `.str.contains(...)` condition for each word, then combine them with `|` (meaning **or**), as in `condition_a | condition_b`.
+Find reviews that mention either `"price"` **or** `"expensive"`. Create one `.str.contains(...)` condition for each word, then combine them with `|` (meaning **or**), as in `.str.contains(word_a|word_b)`.
 
 - Count the matching reviews and calculate their share of all reviews.
 - Read five matches. Are they all complaints?
