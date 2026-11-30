@@ -1,18 +1,80 @@
 ---
-icon: lucide/chart-no-axes-column-increasing
+icon: lucide/chart-column-increasing
 ---
 
 ## Why do we make charts?
 
-![](../image/anscombe.png)
+```python exec="on" html="on"
+import polars as pl
+from plotnine import (
+    aes, element_text, facet_wrap, geom_point, geom_smooth,
+    ggplot, labs, theme, theme_minimal,
+)
+from plotnine.data import anscombe_quartet
+from ninejs import interactive, to_iframe
+
+anscombe = (
+    pl.from_pandas(anscombe_quartet)
+    .with_columns(tooltip=pl.format("x = {}<br>y = {}", "x", "y"))
+    .to_pandas()
+)
+
+chart = (
+    ggplot(anscombe, aes("x", "y"))
+    + geom_smooth(method="lm", se=False, color="steelblue", fullrange=True)
+    + geom_point(aes(tooltip="tooltip"), fill="orange", color="#8B4513", size=3)
+    + facet_wrap("dataset", ncol=2)
+    + labs(title="Anscombe's quartet", x="", y="")
+    + theme_minimal()
+    + theme(
+        figure_size=(7, 5.5),
+        plot_title=element_text(size=16, ha="left"),
+        strip_text=element_text(size=12),
+    )
+)
+
+print(interactive(chart, hover_nearest=True) + to_iframe(height=610, title="Anscombe's quartet"))
+```
 
 Later expanded:
 
-![](../image/datasaurus.png)
+```python exec="on" html="on"
+import polars as pl
+from plotnine import (
+    aes, element_text, facet_wrap, geom_point,
+    ggplot, labs, theme, theme_minimal,
+)
+from ninejs import interactive, to_iframe
+
+datasaurus = (
+    pl.read_csv("src/data_analytics_and_AI/data/datasaurus.csv")
+    .with_columns(tooltip=pl.format("{}<br>x = {}<br>y = {}", "dataset", "x", "y"))
+    .to_pandas()
+)
+
+chart = (
+    ggplot(
+        datasaurus,
+        aes("x", "y", color="dataset", tooltip="tooltip", hover_group="dataset"),
+    )
+    + geom_point(size=1.5)
+    + facet_wrap("dataset", ncol=5)
+    + labs(title="The Datasaurus dozen")
+    + theme_minimal()
+    + theme(
+        figure_size=(10, 6.5),
+        legend_position="none",
+        plot_title=element_text(size=16, ha="left"),
+        strip_text=element_text(size=12, ha="left"),
+    )
+)
+
+print(interactive(chart, hover_nearest=True) + to_iframe(height=540, title="The Datasaurus dozen"))
+```
 
 ## Chart detective
 
-!!! question "Your mission"
+!!! question ""
 
     Each exhibit below is a real chart published by a newspaper, a TV channel or a media outlet. For each one:
 
@@ -125,7 +187,3 @@ Version A did a bad buzz (figure out why), so they change it for the Version B (
 ??? success "Reveal"
 
     **Y axis scale.** Version A has important inconsistencies between numbers and height of the bars. Version fixed most of those, but still has a problem with Zemmour.
-
-## Test your design eye!
-
-Go to <a href="https://www.matplotlib-journey.com/bonus/design-principles" target="_blank">matplotlib-journey.com/bonus/design-principles</a>
