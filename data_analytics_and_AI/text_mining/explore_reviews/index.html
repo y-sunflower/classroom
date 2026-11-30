@@ -1619,7 +1619,7 @@
   <span class="md-ellipsis">
     
   
-  Group projects
+  Evaluation
 
     
   </span>
@@ -1635,7 +1635,7 @@
               <span class="md-nav__icon md-icon"></span>
               
   
-  Group projects
+  Evaluation
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
@@ -1647,7 +1647,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../group_projects/other/" class="md-nav__link">
+      <a href="../../evaluation/assessment/" class="md-nav__link">
         
   
   
@@ -1656,7 +1656,7 @@
   <span class="md-ellipsis">
     
   
-  Other
+  Assessment
 
     
   </span>
@@ -2087,15 +2087,15 @@
 </span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="k">for</span> <span class="n">review</span> <span class="ow">in</span> <span class="n">reviews</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span><span class="o">.</span><span class="n">to_dicts</span><span class="p">():</span>
 </span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="si">{</span><span class="n">review</span><span class="p">[</span><span class="s1">'rating'</span><span class="p">]</span><span class="si">}</span><span class="s2"> stars: </span><span class="si">{</span><span class="n">review</span><span class="p">[</span><span class="s1">'review_text'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </span></code></pre></div>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>5 stars: love love love it. works like a dream
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>5 stars: Bought as a gift and now keeping it for myself lol
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>3 stars: IT DOES THE JOB. NOTHING SPECIAL.
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>3 stars: Average product average price average experience packaging was a bit much
 </span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>5 stars: I have mixed feelings about this one...
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>3 stars: Okay for now Lets see how long it lasts
 </span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>
-</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>4 stars: Bought one for my sister too
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>4 stars: Happy with it. delivery was quick too shipping was quick
 </span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>
-</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>3 stars: Decent once you figure out how it works
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>5 stars: My new favorite thing in the house
 </span></code></pre></div>
 <p><code>.to_dicts()</code> turns the rows into Python dictionaries, so we can print the full sentences without the table cutting them off.</p>
 <h2 id="prepare-a-text-column">Prepare a text column<a class="headerlink" href="#prepare-a-text-column" title="Permanent link">&para;</a></h2>
@@ -2146,11 +2146,11 @@
 </span></code></pre></div>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Reviews mentioning packaging: 134
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>"I use it just dont love it packaging was a bit much"
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>"Was expecting better. sadly no packaging was a bit much!!"
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>"Love the design one small issue with the packaging"
-</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>"Really useful and nicer than I expected. packaging was a bit much"
-</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>"Love the design one small issue with the packaging"
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>"Love the design, one small issue with the packaging"
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>"Not worth the hassle packaging was a bit much"
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>"I use it just dont love it packaging was a bit much"
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>"Average product average price average experience packaging was a bit much"
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>"Exceeded every expectation by a mile packaging was a bit much!!"
 </span></code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
