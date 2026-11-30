@@ -229,3 +229,7 @@ csv-table {
 .answer {
   display: inline-block;
 }
+
+.md-nav__link {
+  padding: 0.35rem 0rem;
+}

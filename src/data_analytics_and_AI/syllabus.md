@@ -65,7 +65,7 @@ joseph@ysunflower.com
 - Practical exercises with marketing campaign data and Matplotlib
 - Ethical issues with data and AI: privacy, targeting, and fairness
 
-[Go to materials of this session](presenting_data_and_ethical_issues/other.md){ .md-button .md-button--primary }
+[Go to materials of this session](presenting_data_and_ethical_issues/data_visualization.md){ .md-button .md-button--primary }
 
 ## Session 6 - Group project
 
