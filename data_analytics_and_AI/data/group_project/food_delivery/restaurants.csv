@@ -1,0 +1,81 @@
+restaurant_id,restaurant_name,cuisine,zone,avg_prep_minutes,commission_rate,months_on_platform,is_promoted
+R001,Happy Sushi,Sushi,University,9.0,0.28,56,0
+R002,Wild Burger,Burger,Old Town,12.0,0.28,49,0
+R003,Royal Burger,Burger,Centre,18.0,0.3,57,0
+R004,Little Wok,Chinese,Centre,14.0,0.3,56,0
+R005,Mama Taco,Mexican,Centre,6.0,0.3,58,0
+R006,Wild Sushi,Sushi,University,13.0,0.28,7,0
+R007,Green Bowl,Salad,University,14.0,0.25,41,0
+R008,Happy Curry,Indian,Riverside,21.0,0.3,28,1
+R009,Royal Pizza,Pizza,Business District,18.0,0.25,36,1
+R010,Tiny Bowl,Salad,Old Town,11.0,0.25,17,0
+R011,Tiny Thai,Thai,Centre,9.0,0.3,5,0
+R012,Green Curry,Indian,Old Town,12.0,0.28,49,0
+R013,Royal Wok,Chinese,Old Town,12.0,0.28,15,1
+R014,Urban Pizza,Pizza,Centre,22.0,0.28,47,0
+R015,Wild Wok,Chinese,Centre,21.0,0.28,44,0
+R016,Happy Wok 3,Chinese,Business District,9.0,0.25,46,1
+R017,Blue Sushi,Sushi,Business District,15.0,0.3,45,0
+R018,Golden Sushi,Sushi,Suburbs North,14.0,0.28,41,0
+R019,Green Sushi 2,Sushi,Riverside,18.0,0.25,57,0
+R020,Red Pizza,Pizza,Centre,11.0,0.28,16,0
+R021,Casa Cedar,Lebanese,Riverside,13.0,0.3,43,0
+R022,Red Bowl,Salad,Old Town,21.0,0.3,18,0
+R023,Urban Burger,Burger,Suburbs North,13.0,0.25,12,0
+R024,Red Taco,Mexican,Old Town,12.0,0.25,57,0
+R025,Golden Curry,Indian,Centre,19.0,0.3,55,0
+R026,Mama Wok 2,Chinese,Riverside,11.0,0.25,19,0
+R027,Royal Curry,Indian,Riverside,13.0,0.28,45,0
+R028,Green Thai 3,Thai,Old Town,14.0,0.25,36,1
+R029,Green Thai,Thai,University,16.0,0.28,56,0
+R030,Tiny Cedar 8,Lebanese,Business District,6.0,0.25,2,0
+R031,Royal Taco,Mexican,Old Town,9.0,0.25,48,0
+R032,Urban Burger 4,Burger,Centre,16.0,0.28,10,1
+R033,Happy Trattoria,Italian,Centre,10.0,0.25,47,0
+R034,Little Curry,Indian,University,12.0,0.28,1,0
+R035,Little Thai,Thai,Riverside,21.0,0.3,13,0
+R036,Green Sushi,Sushi,Riverside,12.0,0.25,44,0
+R037,Red Cedar,Lebanese,University,15.0,0.25,25,0
+R038,Urban Taco,Mexican,University,10.0,0.28,45,0
+R039,Mama Pizza,Pizza,Business District,13.0,0.25,16,0
+R040,Blue Burger,Burger,Business District,14.0,0.28,42,0
+R041,Green Sushi 3,Sushi,Old Town,18.0,0.3,25,1
+R042,Tiny Taco,Mexican,University,9.0,0.28,35,0
+R043,Red Thai,Thai,Riverside,7.0,0.25,40,0
+R044,Little Trattoria 4,Italian,Riverside,20.0,0.25,28,1
+R045,Green Burger,Burger,Centre,13.0,0.28,52,1
+R046,Green Trattoria,Italian,Old Town,20.0,0.25,14,0
+R047,Casa Pizza,Pizza,Old Town,11.0,0.28,48,0
+R048,Wild Burger 4,Burger,Riverside,10.0,0.3,31,0
+R049,Tiny Pizza,Pizza,Business District,11.0,0.25,14,1
+R050,Wild Curry,Indian,Centre,13.0,0.28,33,0
+R051,Wild Taco,Mexican,Centre,19.0,0.25,33,1
+R052,Golden Taco 7,Mexican,Centre,14.0,0.25,23,1
+R053,Golden Burger,Burger,Centre,12.0,0.28,15,0
+R054,Happy Burger,Burger,Riverside,13.0,0.28,43,0
+R055,Royal Sushi 6,Sushi,University,11.0,0.3,4,0
+R056,Little Burger,Burger,Business District,17.0,0.25,49,0
+R057,Wild Thai,Thai,Riverside,16.0,0.25,52,0
+R058,Wild Cedar,Lebanese,Old Town,8.0,0.28,34,0
+R059,Red Curry 3,Indian,Centre,23.0,0.28,46,1
+R060,Red Wok,Chinese,University,18.0,0.25,33,0
+R061,Casa Taco,Mexican,Suburbs North,6.0,0.3,21,0
+R062,Red Trattoria,Italian,Old Town,15.0,0.3,2,0
+R063,Casa Pizza 5,Pizza,Old Town,10.0,0.28,10,0
+R064,Green Wok,Chinese,Business District,6.0,0.3,24,0
+R065,Happy Wok 2,Chinese,University,14.0,0.3,2,0
+R066,Wild Taco 4,Mexican,Riverside,15.0,0.25,21,0
+R067,Little Trattoria,Italian,Centre,9.0,0.25,49,0
+R068,Red Taco 5,Mexican,Centre,18.0,0.25,59,1
+R069,Golden Wok 6,Chinese,University,17.0,0.28,31,0
+R070,Wild Sushi 7,Sushi,Business District,12.0,0.3,40,1
+R071,Casa Curry 8,Indian,Centre,15.0,0.25,51,0
+R072,Tiny Wok,Chinese,Old Town,10.0,0.25,28,1
+R073,Wild Pizza 2,Pizza,Centre,17.0,0.25,2,1
+R074,Royal Wok 8,Chinese,Old Town,13.0,0.3,15,0
+R075,Wild Burger 2,Burger,University,17.0,0.25,15,0
+R076,Blue Thai,Thai,University,21.0,0.25,46,0
+R077,Casa Trattoria,Italian,Business District,6.0,0.3,25,0
+R078,Happy Curry 5,Indian,Centre,8.0,0.28,26,0
+R079,Golden Bowl,Salad,University,12.0,0.25,34,0
+R080,Red Sushi 2,Sushi,Old Town,18.0,0.25,53,0
