@@ -67,6 +67,6 @@ joseph@ysunflower.com
 
 [Go to materials of this session](presenting_data_and_ethical_issues/data_visualization.md){ .md-button .md-button--primary }
 
-## Session 6 - Group project
+## Session 6 - Final quiz & group project
 
-[Go to materials of this session](group_projects/other.md){ .md-button .md-button--primary }
+[Go to materials of this session](evaluation/assessment.md){ .md-button .md-button--primary }
