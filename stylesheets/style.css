@@ -233,3 +233,58 @@ csv-table {
 .md-nav__link {
   padding: 0.35rem 0rem;
 }
+
+.chart svg {
+  border-radius: 0.4rem;
+  height: auto;
+  max-width: 100%;
+}
+
+.chart--small svg {
+  max-width: 24rem;
+}
+
+.chart-family {
+  border-left: 4px solid var(--family);
+  margin: 1.2em 0;
+  padding-left: 0.8rem;
+}
+
+.chart-family__name {
+  color: var(--family);
+  font-weight: 700;
+  margin: 0 0 0.4em;
+}
+
+.chart-gallery {
+  display: grid;
+  gap: 0.8rem;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+@media (max-width: 40em) {
+  .chart-gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.chart-gallery figure {
+  margin: 0;
+}
+
+.chart-gallery svg {
+  background: white;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 0.4rem;
+  height: auto;
+  padding: 0.3rem;
+  width: 100%;
+}
+
+.md-typeset .chart-gallery figcaption {
+  font-size: 0.7rem;
+  font-style: normal;
+  font-weight: 600;
+  margin: 0.3em 0 0;
+  max-width: none;
+}
