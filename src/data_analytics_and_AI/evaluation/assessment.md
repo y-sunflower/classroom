@@ -54,7 +54,7 @@ I expect a convincing, well-argued plan, backed by what you can actually see in 
 
 ### Rules
 
-- Groups of **2 to 4 students**
+- Groups of **2 to 5 students**
 - The presentation is in **English**
 - It lasts **10 to 15 minutes** per group
 - **Every member of the group must speak** during the presentation, at least a little
