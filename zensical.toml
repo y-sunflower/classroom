@@ -1,6 +1,6 @@
 [project]
 site_url = "https://y-sunflower.github.io/classroom/"
-site_name = "Website: y-sunflower.github.io/classroom/"
+site_name = "y-sunflower.github.io/classroom/"
 site_description = "Teaching materials of Joseph Barbier"
 site_author = "Joseph Barbier"
 docs_dir = "src"

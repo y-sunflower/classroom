@@ -5,4 +5,4 @@ app:
     uv run streamlit run src/data_analytics_and_AI/analyzing_data/predict.py
 
 typst:
-    typst compile src/data_analytics_and_AI/final_assessment.typ
+    typst compile --input seed="$(od -An -N4 -tu4 /dev/urandom | tr -d ' ')" src/data_analytics_and_AI/final_assessment.typ

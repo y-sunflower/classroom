@@ -46,8 +46,6 @@ The quiz is individual and lasts **1 hour**. It covers everything we saw during 
 
 ## Group project
 
-### The brief
-
 Each group **picks one** of the [four datasets below](#choose-your-dataset), each with a set of business goals and questions. Your job is to present how you would use this data to reach those goals and solve the problems you're given.
 
 I expect a convincing, well-argued plan, backed by what you can actually see in the data.
