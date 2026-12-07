@@ -39,106 +39,28 @@ flowchart LR
 
 ### proxy ≠ goal
 
-A health system wants to offer extra care to patients with complex needs. Its algorithm predicted future health-care spending, using **cost as a stand-in for need**. Researchers found that Black patients with the same risk score were sicker on average, because Black patients with comparable needs had historically received less care and generated lower costs.
+[Obermeyer et al.](https://www.ftc.gov/system/files/documents/public_events/1548288/privacycon-2020-ziad_obermeyer.pdf) studied **6,079 Black patients and 43,539 White patients** at an academic hospital during 2013–2015. The care-management algorithm predicted **future spending** to identify complex health needs.
 
-<figure>
-  <img src="./ethics_visuals/health-proxy.svg" alt="At the top 3 percent risk threshold, Black patients made up 17.7 percent of those selected using a spending proxy and 46.5 percent after the proxy was corrected to better reflect health need." />
-  <figcaption>Black share of selected patients at the top 3% risk threshold. The change follows a correction to the target, not a change to the threshold. <a href="https://www.ftc.gov/system/files/documents/public_events/1548288/privacycon-2020-ziad_obermeyer.pdf">Obermeyer et al., <em>Science</em>, 2019</a>.</figcaption>
-</figure>
+At the 97th-percentile score, the threshold for automatic program identification:
 
-<div class="grid cards" markdown>
+| Measured health need | Black patients | White patients |
+| --- | --- | --- |
+| Average number of active chronic conditions | 4.8 | 3.8 |
 
--   **Historical bias**
+Black patients had **26.3% more chronic conditions at the same score**. For the same number of conditions, their annual spending averaged $1,801 less. Predicting spending understated their health needs.
 
-    Unequal access to care shaped the cost data the model learned from.
-
--   **Measurement bias**
-
-    Spending measured service use, not health need. A larger sample would not fix that mismatch.
-
-</div>
-
-### The average can hide different errors
-
-The COMPAS debate illustrates why a single accuracy score is not a fairness verdict. In ProPublica's Broward County analysis, the outcome was re-arrest within two years—not every offense or a complete measure of reoffending.
-
-<figure>
-  <img src="./ethics_visuals/compas-errors.svg" alt="In ProPublica's Broward County analysis, among people not re-arrested within two years, 45 percent of Black defendants and 23 percent of White defendants were labeled high risk. Among those re-arrested, 28 percent of Black defendants and 48 percent of White defendants were labeled low risk." />
-  <figcaption>Two error rates reported in the analysis: false high-risk labels among people not re-arrested, and false low-risk labels among people re-arrested. The company and other researchers disputed which fairness comparison was most appropriate. <a href="https://www.propublica.org/article/how-we-analyzed-the-compas-recidivism-algorithm">ProPublica</a>; see also <a href="https://eitm.emory.edu/_includes/documents/Patty_Penn/Axiomatic/Chouldechova17.pdf">Chouldechova's analysis</a>.</figcaption>
-</figure>
 
 ### Representation affects what a test can reveal
 
-**Representation bias** occurs when a dataset leaves out people or conditions found in the system's actual use. Average performance can look strong while the system works poorly for groups that are underrepresented or poorly measured.
+**Representation bias** occurs when a dataset poorly represents people or conditions found in actual use. In *Gender Shades* (2018), [Buolamwini and Gebru](https://proceedings.mlr.press/v81/buolamwini18a/buolamwini18a.pdf) measured skin-type representation in existing benchmarks and created the **Pilot Parliaments Benchmark (PPB)** with 1,270 people.
 
-In *Gender Shades*, researchers tested three commercial systems that classified faces into binary gender categories. The systems made more errors for darker-skinned women than lighter-skinned men.
+They tested three commercial systems on PPB. Each predicted binary gender labels from face images. The reported **error rates** were:
 
-<figure>
-  <img src="./ethics_visuals/gender-shades.svg" alt="Across three systems tested in 2018, error rates ranged from 20.8 to 34.7 percent for darker-skinned women and from 0 to 0.8 percent for lighter-skinned men." />
-  <figcaption>Each range spans the three systems evaluated; it is not a confidence interval. The study also found that lighter-skinned people made up 79.6% of the IJB-A benchmark and 86.2% of Adience. Sample imbalance alone was not shown to cause the error gap, and binary gender classification is itself a design choice. <a href="https://proceedings.mlr.press/v81/buolamwini18a.html">Buolamwini and Gebru, 2018</a>.</figcaption>
-</figure>
+| Group | Microsoft | Face++ | IBM |
+| --- | --- | --- | --- |
+| Overall | 6.3% | 10.0% | 12.1% |
+| Darker-skinned women | 20.8% | 34.5% | 34.7% |
+| Darker-skinned men | 6.0% | 0.7% | 12.0% |
+| Lighter-skinned women | 1.7% | 9.8% | 7.1% |
+| Lighter-skinned men | 0.0% | 0.8% | 0.3% |
 
-**Look closely:** What can subgroup error rates tell us? What would you still need to know about the people, images, labels, and intended use?
-
-## Deployed systems can shape their next dataset
-
-A recommender controls which items people see. If it treats clicks as pure evidence of preference but does not account for exposure, yesterday's ranking helps determine tomorrow's training data.
-
-```mermaid
-flowchart LR
-    rank["Current ranking"] --> shown["Items shown"] --> clicks["Clicks and interactions"]
-    preference["User preferences"] --> clicks
-    clicks --> log["Training records"] --> update["Updated ranking"] --> shown
-```
-
-In simulations, Chaney, Stewart, and Engelhardt found that repeated recommendation and retraining increased the homogeneity of user behavior without corresponding gains in user utility. This is a result from their simulated settings, not every recommender. [Read the study](https://oar.princeton.edu/bitstream/88435/pr1zc2c/1/RecSystemsUtility.pdf).
-
-<iframe class="ethics-exposure-explorer" title="Interactive illustration of how unequal exposure changes click totals" src="./ethics_visuals/exposure-bias-explorer.html" width="100%" height="560" style="border: 1px solid #d6dfeb; border-radius: 12px"></iframe>
-
-Try moving group B from 50% to 20% of impressions. Compare its impression share and click share with its click rate. The example is synthetic; it isolates how exposure can shape a click log.
-
-**Trace the loop:** Where would you record what was shown, not only what was clicked? What would you monitor besides clicks—exposure, variety, or usefulness across users and providers?
-
-## Fairness measures answer different questions
-
-No single measure answers every fairness question. Choose a lens that matches the decision and the harm, then examine whether its labels are meaningful.
-
-<figure>
-  <img src="./ethics_visuals/fairness-measures.svg" alt="Three schematic fairness lenses: compare selection rates across groups, compare false positive and false negative rates across groups, or check whether people with the same score have similar observed outcome rates." />
-  <figcaption>Three common lenses. The diagrams are conceptual, not results from a dataset.</figcaption>
-</figure>
-
-<div class="grid cards" markdown>
-
--   **Selection-rate parity**
-
-    Do groups receive an opportunity or resource at similar rates? This does not show whether needs or errors are similar.
-
--   **Error-rate parity**
-
-    Are groups wrongly included or missed at similar rates? This depends on the validity of the outcome label.
-
--   **Calibration**
-
-    Does the same score correspond to the same rate of the recorded outcome across groups? This does not guarantee similar error rates.
-
-</div>
-
-When outcome rates differ and predictions are imperfect, calibration and equal error rates can conflict. The choice depends on the decision, the consequences of each error, and the target's quality. [Kleinberg, Mullainathan, and Raghavan, 2017](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ITCS.2017.43).
-
-
-## Make a small audit
-
-Choose one case above. With a partner, trace one pathway through the diagram and annotate:
-
-- Who or what is missing from the records?
-- What does the target measure, and what should the decision support?
-- Which group could bear a different kind of error?
-- What evidence should be monitored after deployment?
-
-Finish with one safeguard that helps affected people understand or challenge a decision. A fairness audit may require sensitive data to detect disparities; define the audit purpose, limit access, and set a retention period.
-
-## Sources and further reading
-
-- Historical and representation bias across the machine-learning life cycle: [Suresh and Guttag, 2021](https://dspace.mit.edu/handle/1721.1/143588).
-- Privacy and transparency in the SyRI decision: [Hague District Court judgment, 2020](https://www.escr-net.org/fr/wp-content/uploads/sites/3/2020/09/ecli_nl_rbdha_2020_1878.pdf).
