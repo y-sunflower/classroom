@@ -8,6 +8,7 @@
   </head>
   <body data-model="knn" data-sample-count="360">
     <main class="playground">
+      <h1>K-nearest neighbors playground</h1>
       <section class="controls" aria-label="Model controls">
         <label class="control" for="neighbors">
           <span class="control-label"
@@ -28,9 +29,9 @@
       </section>
       <div class="chart-heading">
         <div class="legend" aria-label="Chart legend">
-          <span class="legend-item"><span class="swatch"></span>class 1</span>
+          <span class="legend-item"><span class="swatch"></span>class 1 (circles)</span>
           <span class="legend-item"
-            ><span class="swatch warm"></span>class 2</span
+            ><span class="swatch warm"></span>class 2 (squares)</span
           >
         </div>
       </div>
@@ -42,11 +43,12 @@
           aria-describedby="hint"
         ></canvas>
       </div>
-      <div class="stats">
+      <div class="stats" aria-live="polite">
         <span class="stat" id="score-stat" hidden
           >Training match <output id="score-output">—</output></span
         >
       </div>
+    <p id="hint">Class 1 uses blue circles; class 2 uses orange squares. Fit the model, then enter coordinates below to inspect either class probability.</p>
     </main>
     <script src="./playground.js"></script>
   </body>

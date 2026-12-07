@@ -8,6 +8,7 @@
   </head>
   <body>
     <main class="playground">
+      <h1>Train and test split</h1>
       <section class="controls" aria-label="Split controls">
         <label class="control" for="test-share">
           <span class="control-label"
@@ -31,7 +32,7 @@
       <div class="chart-heading">
         <div class="legend" aria-label="Chart legend">
           <span class="legend-item"><span class="swatch"></span>training</span>
-          <span class="legend-item"><span class="swatch warm"></span>test</span>
+          <span class="legend-item"><span class="swatch warm"></span>test (squares)</span>
           <span class="legend-item"
             ><span class="line-swatch"></span>fitted line</span
           >
@@ -60,6 +61,7 @@
           >Test MAE (€ / month) <output id="test-error">—</output></span
         >
       </div>
+    <p id="split-hint">Training examples are blue circles; test examples are orange squares. Split the data to compare training and test errors.</p>
     </main>
     <script>
       (function () {
@@ -145,6 +147,7 @@
           runButton.innerHTML =
             'Split and evaluate <span class="arrow" aria-hidden="true">↗</span>';
           draw();
+          updateDataTable();
         }
 
         function coordinates(point) {
@@ -159,7 +162,7 @@
           context.fillRect(0, 0, WIDTH, HEIGHT);
           context.strokeStyle = "#eef2f7";
           context.lineWidth = 1;
-          context.fillStyle = "#7b8798";
+          context.fillStyle = "#475569";
           context.font = "10px Inter, ui-sans-serif, system-ui, sans-serif";
           for (let tick = 0; tick <= 4; tick += 1) {
             const x = LEFT + (PLOT_WIDTH * tick) / 4;
@@ -243,7 +246,7 @@
           if (line && errorOpacity > 0) {
             context.save();
             context.globalAlpha = errorOpacity;
-            context.strokeStyle = "#e8875a";
+            context.strokeStyle = "#ad4b20";
             context.lineWidth = 1.25;
             context.setLineDash([3, 3]);
             testing.forEach(function (point) {
@@ -269,8 +272,8 @@
             testing.forEach(function (point) {
               const position = coordinates(point);
               context.beginPath();
-              context.arc(position.x, position.y, 4.2, 0, Math.PI * 2);
-              context.fillStyle = "#e8875a";
+              context.rect(position.x - 4.2, position.y - 4.2, 8.4, 8.4);
+              context.fillStyle = "#ad4b20";
               context.fill();
               context.strokeStyle = "#fff";
               context.lineWidth = 1;
@@ -411,6 +414,7 @@
                           ).textContent = meanAbsoluteError(training);
                           document.getElementById("test-error").textContent =
                             meanAbsoluteError(testing);
+                          updateDataTable();
                           runButton.disabled = false;
                           shareInput.disabled = false;
                           runButton.innerHTML =
@@ -433,6 +437,19 @@
           resetActivity();
         });
         runButton.addEventListener("click", run);
+        const dataDetails = document.createElement("details");
+        dataDetails.innerHTML = '<summary>Read chart data</summary><div class="data-scroll" tabindex="0" role="region" aria-label="Train and test data"><table><caption>Customer examples and predictions</caption><thead><tr><th scope="col">Age (years)</th><th scope="col">Monthly spending (€)</th><th scope="col">Set</th><th scope="col">Predicted spending (€)</th></tr></thead><tbody></tbody></table></div>';
+        canvas.closest("main").append(dataDetails);
+        function updateDataTable() {
+          if (!dataDetails.open) return;
+          const testSet = new Set(testing);
+          dataDetails.querySelector("tbody").replaceChildren(...data.map(point => {
+            const row = document.createElement("tr");
+            [point.x.toFixed(2), point.y.toFixed(2), !line ? "Not split yet" : testSet.has(point) ? "Test" : "Training", !line ? "Fit model first" : prediction(point.x).toFixed(2)].forEach(value => { const cell = document.createElement("td"); cell.textContent = value; row.append(cell); });
+            return row;
+          }));
+        }
+        dataDetails.addEventListener("toggle", updateDataTable);
         updateLabels();
         createData();
         if (window.ResizeObserver) {

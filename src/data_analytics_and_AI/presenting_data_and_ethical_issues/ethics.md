@@ -31,6 +31,8 @@ Fairness in data/AI is about how a decision system distributes opportunities, er
 
 ```mermaid
 flowchart LR
+    accTitle: Feedback loops in decision systems
+    accDescr: Social conditions and representation shape recorded data. Labels train models, models inform decisions, and decisions change people’s opportunities and future records.
     conditions["Social conditions"] --> records["Recorded data"]
     coverage["Who is represented"] --> records
     records --> target["Target or label"] --> model["Model"] --> decision["Decision"] --> impact["People's options and outcomes"]

@@ -9,7 +9,7 @@
         color-scheme: light;
         font-family: ui-sans-serif, system-ui, sans-serif;
         color: #172033;
-        background: transparent;
+        background: #fff;
       }
 
       * {
@@ -19,7 +19,7 @@
       body {
         min-width: 280px;
         margin: 0;
-        background: transparent;
+        background: #fff;
       }
 
       button,
@@ -453,7 +453,7 @@
         </div>
 
         <div class="case-heading">
-          <h1 id="case-title" class="case-title">Unit mismatch</h1>
+          <h1 id="case-title" tabindex="-1" class="case-title">Unit mismatch</h1>
         </div>
 
         <div class="record-summary">
@@ -540,7 +540,7 @@
             Next case
           </button>
         </div>
-        <div id="completion" class="completion" hidden>
+        <div id="completion" class="completion" role="status" hidden>
           All six cases reviewed.
         </div>
       </section>
@@ -711,6 +711,7 @@
         caseDescription.textContent = item.description;
 
         for (const button of decisionButtons) {
+          button.setAttribute("aria-pressed", String(button.dataset.action === item.decision));
           button.classList.toggle(
             "selected",
             button.dataset.action === item.decision,
@@ -781,12 +782,14 @@
       correctionForm.addEventListener("submit", (event) => {
         event.preventDefault();
         commitDecision("correct", Number(correctionInput.value));
+        document.querySelector('[data-action="correct"]').focus();
       });
 
       document
         .getElementById("cancel-correction")
         .addEventListener("click", () => {
           correctionForm.hidden = true;
+          document.querySelector('[data-action="correct"]').focus();
         });
 
       previousCaseButton.addEventListener("click", () => {
@@ -794,6 +797,7 @@
           reviewFinished = false;
           activeIndex--;
           renderCase();
+          caseTitle.focus();
         }
       });
 
@@ -802,6 +806,7 @@
         if (activeIndex < cases.length - 1) activeIndex++;
         else reviewFinished = true;
         renderCase();
+        caseTitle.focus();
       });
 
       document.getElementById("reset").addEventListener("click", () => {
@@ -814,6 +819,7 @@
         activeIndex = 0;
         reviewFinished = false;
         renderCase();
+        caseTitle.focus();
         updateSummary();
       });
 

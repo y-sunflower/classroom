@@ -6,25 +6,25 @@ icon: lucide/database
 
 In 2017, Google researchers published a now extremely famous paper titled [Attention is all you need](https://papers.nips.cc/paper_files/paper/2017/file/3f5ee243547dee91fbd053c1c4a845aa-Paper.pdf), presenting the **Transformer architecture**.
 
-<iframe src="https://ig.ft.com/generative-ai/" width="100%" height="700"></iframe>
+<iframe title="How transformers generate text" src="https://ig.ft.com/generative-ai/" width="100%" height="700"></iframe>
 
 Source: [Generative AI exists because of the transformer](https://ig.ft.com/generative-ai/)
 
 ## An LLM isn't a database
 
-It might feel natural to compare an LLM to a search tool like Google, but they are very different. An LLM is literally one (or multiple) file(s) stored somewhere. It contains between **dozens of millions** of parameters (see example below) and **hundreds of billions** of parameters (Claude, ChatGPT, etc.).
+It might feel natural to compare an LLM to a search tool like Google, but they are very different. An LLM is literally one or more files stored somewhere. It contains between **tens of millions** of parameters (see example below) and **hundreds of billions** of parameters (Claude, ChatGPT, etc.).
 
 Here is an AI running completely "offline". Once it says _"Ready!"_, you can:
 
-- turn off your wifi
+- turn off your Wi-Fi
 - try to chat with it
 
 !!! warning
 
-      - Don't refresh the page, otherwise it won't work
+      - Don't refresh the page, or it won't work
       - This might slow down your computer a little bit
 
-<iframe src="./local_llm.html" width="100%" height="600"></iframe>
+<iframe title="Try a language model offline" src="./local_llm.html" width="100%" height="600"></iframe>
 
 !!! tip
 
@@ -70,7 +70,7 @@ The list could be much longer, but the following are the most common use cases:
 
       *Predicts which customers are likely to stop using a product or service, allowing companies to take action to retain them.*
 
-Most of those uses fall into the **two main categories**:
+Most of those uses fall into **two main categories**:
 
 - regression: predict a number (e.g., how much ice cream we need at this store next week)
 - classification: predict a category (e.g., does this patient have a tumor or not?) or a probability (e.g., what are the odds of this patient having a tumor?)

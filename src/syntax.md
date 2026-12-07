@@ -39,7 +39,7 @@ For full documentation, visit [zensical.org](https://zensical.org/docs/).
     This content is hidden until you click to expand it.
     Great for FAQs or long explanations.
 
-## Code Blocks
+## Code blocks
 
 > Go to [documentation](https://zensical.org/docs/authoring/code-blocks/)
 
@@ -90,6 +90,8 @@ Set `download="sales.csv"` to choose the filename used by the **Download data** 
 
 ``` mermaid
 graph LR
+    accTitle: Example debugging workflow
+    accDescr: Start, check for an error, debug and retry if needed, or finish successfully.
   A[Start] --> B{Error?};
   B -->|Yes| C[Hmm...];
   C --> D[Debug];
@@ -103,7 +105,7 @@ graph LR
 
 Here's a sentence with a footnote.[^1]
 
-Hover it, to see a tooltip.
+Hover over it to see a tooltip.
 
 [^1]: This is the footnote.
 
@@ -119,7 +121,7 @@ Hover it, to see a tooltip.
 - A^T^A
 - ++ctrl+alt+del++
 
-## Icons, Emojis
+## Icons and emojis
 
 > Go to [documentation](https://zensical.org/docs/authoring/icons-emojis/)
 
@@ -137,17 +139,11 @@ $$
 \cos x=\sum_{k=0}^{\infty}\frac{(-1)^k}{(2k)!}x^{2k}
 $$
 
-!!! warning "Needs configuration"
-    Note that MathJax is included via a `script` tag on this page and is not
-    configured in the generated default configuration to avoid including it
-    in pages that do not need it. See the documentation for details on how
-    to configure it on all your pages if they are more Maths-heavy than these
-    simple starter pages.
+!!! note "Maths rendering"
 
-<script id="MathJax-script" src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
-<script src="javascripts/mathjax.js"></script>
+    MathJax is configured for the whole site in `zensical.toml` and `javascripts/mathjax.js`.
 
-## Task Lists
+## Task lists
 
 > Go to [documentation](https://zensical.org/docs/authoring/lists/#using-task-lists)
 

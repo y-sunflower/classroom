@@ -23,9 +23,9 @@ joseph@ysunflower.com
 
 !!! tip
 
-      Installation instructions are available [here](./setup.md).
+      See the [installation instructions](./setup.md).
 
-## Session 1 - Definitions of data and AI
+## Definitions of data and AI
 
 - Definitions: big data, smart data, open data
 - Understanding the data roles within the company: Chief Data Officer (CDO), Data Engineers, Data Scientists, Analysts, Statisticians, Data Translators, Data Protection Officer
@@ -33,40 +33,40 @@ joseph@ysunflower.com
 - Richness of data and where to collect them: internal data, external data, open data, panel and tracking data
 - From data to action: machine learning, natural language processing, computer vision
 
-[Go to materials of this session](definition_of_data_and_ai/definitions.md){ .md-button .md-button--primary }
+[Go to the materials for this session](definition_of_data_and_ai/definitions.md){ .md-button .md-button--primary }
 
-## Session 2 - Preparing data
+## Preparing data
 
 - Storing data: data warehouse vs. data lake
 - Data management platforms: relational, non-relational
 - Cleaning data: why clean data, how to clean data, missing data, outliers, redundant data, naming variables, coding variables
 - Practical exercise: cleaning, preparing and storing data, basic operations
 
-[Go to materials of this session](preparing_data/storing_data.md){ .md-button .md-button--primary }
+[Go to the materials for this session](preparing_data/storing_data.md){ .md-button .md-button--primary }
 
-## Session 3 - Analyzing data
+## Analyzing data
 
 - Data mining techniques according to the company’s goal and type of data: prediction and classification algorithms, linear regression, logistic regression, decision trees, random forests, K-nearest neighbors
 - Practical exercises with Indigo data: predicting website purchases and recommending products
 
-[Go to materials of this session](analyzing_data/prediction.md){ .md-button .md-button--primary }
+[Go to the materials for this session](analyzing_data/prediction.md){ .md-button .md-button--primary }
 
-## Session 4 - Text mining
+## Text mining
 
 - Exploring text mining: sentiment analysis for marketing insights
 - Practical exercise in class
 
-[Go to materials of this session](text_mining/explore_reviews.md){ .md-button .md-button--primary }
+[Go to the materials for this session](text_mining/explore_reviews.md){ .md-button .md-button--primary }
 
-## Session 5 - Presenting data & ethical issues
+## Presenting data & ethical issues
 
 - Data visualization: how to communicate the message considering the target and the channel
 - Data storytelling: define and communicate your storyline
 - Practical exercises with marketing campaign data and Matplotlib
 - Ethical issues with data and AI: privacy, targeting, and fairness
 
-[Go to materials of this session](presenting_data_and_ethical_issues/data_visualization.md){ .md-button .md-button--primary }
+[Go to the materials for this session](presenting_data_and_ethical_issues/data_visualization.md){ .md-button .md-button--primary }
 
-## Session 6 - Final quiz & group project
+## Final quiz & group project
 
-[Go to materials of this session](evaluation/assessment.md){ .md-button .md-button--primary }
+[Go to the materials for this session](evaluation/assessment.md){ .md-button .md-button--primary }

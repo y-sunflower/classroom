@@ -165,6 +165,8 @@ The workflow is the same as for churn. Only the features have changed: **`X` is 
 
 ```mermaid
 flowchart LR
+    accTitle: Training and testing a text classifier
+    accDescr: Training reviews define the vocabulary and word counts used to train a model. Test reviews use that same vocabulary; predictions are compared with test labels.
     A[Training reviews] --> B[Learn word vocabulary]
     B --> C[Word counts]
     C --> D[Train model]
@@ -270,7 +272,7 @@ else:
     print(mistakes.head(5))
 ```
 
-- Is this mistakean obvious failure, or could the label be debatable?
+- Is this mistake an obvious failure, or could the label be debatable?
 - If the model makes no mistakes, what about our dataset could explain that?
 - The team can read only a few flagged reviews per day. Would you focus on precision or recall? What if reading reviews is cheap and missing complaints is costly?
 
@@ -310,7 +312,7 @@ For the exercise, use `for row in challenge.to_dicts():` to print all 24.
 
 ### Exercise
 
-In Positron, you can easily retrieve raw texts by right clicking on `review_challenge.csv` > `Open with` > `Text Editor`.
+In Positron, you can easily view the raw text by right-clicking on `review_challenge.csv` > `Open with` > `Text Editor`.
 
 - Read the challenge reviews and write your own labels: `positive`, `negative`, or `mixed_or_unclear`.
 - Compare your labels with the classifier's predictions. Find a case where forcing a binary answer is a problem.

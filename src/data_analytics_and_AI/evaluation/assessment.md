@@ -13,6 +13,8 @@ Your final grade combines two assessments, and **both happen during the last ses
 
 ```mermaid
 flowchart LR
+    accTitle: The final session
+    accDescr: The one-hour final quiz is followed by time to finish presentations, then group presentations lasting ten to fifteen minutes per group.
     A["Final quiz<br/>1 hour"] --> B["Time to finish<br/>your presentation"] --> C["Group presentations<br/>10 to 15 min per group"]
 ```
 
@@ -94,7 +96,7 @@ Each group picks **one** of the four datasets below. Each one comes with a short
 
 **Choose one of the following datasets and its questions:**
 
-=== "1. fashion e-commerce"
+=== "fashion e-commerce"
 
     **Maison Vey** sells clothes, shoes and accessories online in five European countries. Returns are free, and the returns rate keeps growing. Each return costs the company **€9** (shipping and handling), and the gross margin on a sold item is **55%** of its price.
 
@@ -128,7 +130,7 @@ Each group picks **one** of the four datasets below. Each one comes with a short
         | `loyalty_member` | `1` if the customer is in the loyalty program |
         | `signup_date` | Date the customer created their account |
 
-=== "2. fitness app"
+=== "fitness app"
 
     **Moova** is a fitness app sold as a subscription: **€12.99 per month**, or **€89.99 per year** (about €7.49 per month). This year, the marketing team ran a **SUMMER50** promotion (50% off the first three months) on social media. Management is worried about the number of users cancelling.
 
@@ -166,7 +168,7 @@ Each group picks **one** of the four datasets below. Each one comes with a short
         | `churned_next_month` | `1` if the user cancelled the following month |
         | `review_date`, `rating`, `review_text` | App store review (in `app_reviews.csv`) |
 
-=== "3. telemarketing campaign"
+=== "telemarketing campaign"
 
     **Banque Orée** is a retail bank launching **Livret Horizon**, a new savings account. Its call center phoned clients to offer it. Each call costs **€4**, and each new subscription brings an estimated **€40** of value to the bank. The bank will run the same campaign again next year.
 
@@ -199,7 +201,7 @@ Each group picks **one** of the four datasets below. Each one comes with a short
         | `outcome` | Result of the call: `no_answer`, `callback`, `refused` or `subscribed` |
         | `agent_notes` | Notes written by the agent after the call |
 
-=== "4. food delivery platform"
+=== "food delivery platform"
 
     **Gourmo** connects restaurants, riders and customers in a mid-sized city. The average rating keeps going down, and some restaurants threaten to leave the platform. Gourmo earns a commission on every order.
 

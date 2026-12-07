@@ -1,7 +1,7 @@
 [project]
 site_url = "https://y-sunflower.github.io/classroom/"
 site_name = "y-sunflower.github.io/classroom/"
-site_description = "Teaching materials of Joseph Barbier"
+site_description = "Teaching materials by Joseph Barbier"
 site_author = "Joseph Barbier"
 docs_dir = "src"
 nav = [
@@ -49,8 +49,10 @@ extra_css = [
 ]
 extra_javascript = [
   "https://unpkg.com/tabulator-tables@6.5.3/dist/js/tabulator.min.js",
+  "javascripts/mathjax.js",
   "https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js",
   "javascripts/csv-table.js",
+  "javascripts/accessibility.js",
 ]
 
 [project.theme]
@@ -114,7 +116,7 @@ pymdownx.caret = {}
 pymdownx.details = {}
 pymdownx.emoji.emoji_generator = "zensical.extensions.emoji.to_svg"
 pymdownx.emoji.emoji_index = "zensical.extensions.emoji.twemoji"
-pymdownx.highlight.anchor_linenums = true
+pymdownx.highlight.anchor_linenums = false
 pymdownx.highlight.line_spans = "__span"
 pymdownx.highlight.pygments_lang_class = true
 pymdownx.inlinehilite = {}

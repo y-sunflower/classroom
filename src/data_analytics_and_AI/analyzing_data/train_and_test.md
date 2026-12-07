@@ -15,7 +15,7 @@ X = df.select(feature_columns).to_numpy()
 
 ## Simple model
 
-We'll use a very famous library called [`scikit-learn`](https://scikit-learn.org/stable/). It's the world reference when it comes to machine learning.
+We'll use a very famous library called [`scikit-learn`](https://scikit-learn.org/stable/). It's the global reference when it comes to machine learning.
 
 ### Let's create our first machine learning model
 
@@ -147,7 +147,6 @@ model.fit(X_train, y_train)
     - Measures how well a model distinguishes between positive and negative classes across different classification thresholds.
     - Particularly relevant when comparing binary classifiers **independently of a specific decision threshold**, such as in credit risk prediction.
 
-<script src="../../javascripts/mathjax.js"></script>
 
 ### Let's make predictions
 
@@ -180,7 +179,7 @@ print(f"AUC: {auc:.1f}%\n")
 
 ???+ question "Assuming **retention campaigns** are cheap, which metrics are we the most interested in?"
 
-    <span class="answer">We can use the recall and the auc metrics here, while others have medium to low value.</span>
+    <span class="answer">We can use recall and AUC here, while the other metrics have medium to low value.</span>
 
 ### Exercise
 
@@ -254,7 +253,7 @@ Change the decision tree's `max_depth` to 2 and then to 10. Compare its test-set
 
 !!! note "joblib"
 
-    `joblib` is a Python library that (among others) that let use **save** a model to disk in order to **reuse it later**.
+    `joblib` is a Python library that, among other things, lets us **save** a model to disk in order to **reuse it later**.
 
 ```python exec="on" source="above" session="train-models"
 import joblib

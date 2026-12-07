@@ -342,16 +342,16 @@ for sale in sales:
 
 !!! info
 
-      Those are exercises to make practices the concepts seen before. Using AI wouldn't make sense here, but **feel free to use it** to give you hints and explanations of things you don't understand.
+      These exercises help you practise the concepts we've covered. Using AI wouldn't make sense here, but **feel free to use it** to give you hints and explanations of things you don't understand.
 
 === "Calculate a shopping cart"
 
       You have a list of product prices. Write a program that:
 
-      1. Prints each price.
-      2. Calculates the total price of all products.
-      3. Prints the total using an f-string.
-      4. Calculates the average price of a product.
+      - Prints each price.
+      - Calculates the total price of all products.
+      - Prints the total using an f-string.
+      - Calculates the average price of a product.
 
       Starter code:
 
@@ -370,9 +370,9 @@ for sale in sales:
 
       You have a small collection of products. Write a program that:
 
-      1. Displays the name and price of each product.
-      2. Displays only products costing more than 10 euros.
-      3. Counts how many products cost more than 10 euros and print it.
+      - Displays the name and price of each product.
+      - Displays only products costing more than 10 euros.
+      - Counts how many products cost more than 10 euros and prints the count.
 
       Starter code:
 
@@ -398,8 +398,8 @@ for sale in sales:
 
       You have a small sales dataset. Your goal is to write a program that produces a simple sales report.
 
-      1. Calculate the total revenue across all sales and print it.
-      4. Display only sales worth at least 20 euros.
+      - Calculate the total revenue across all sales and print it.
+      - Display only sales worth at least 20 euros.
 
       Starter code:
 

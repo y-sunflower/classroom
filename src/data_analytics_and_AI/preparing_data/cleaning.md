@@ -42,7 +42,7 @@ For each scenario, decide whether the data is **completely at random**, **at ran
 
     <span class="answer"><strong>Answer: completely at random.</strong> The missingness has no relationship to observed variables or to the missing readings.</span>
 
-??? question "A customer survey does not ask for household income"
+??? question "A customer skips the household income question"
 
     Customers with higher incomes are more likely to skip the income question. What kind of missing data is this?
 
@@ -75,7 +75,7 @@ For each scenario, decide whether the data is **completely at random**, **at ran
     - Average salary is ~2700€/month
     - Median salary is ~2200€/month
 
-    This is because revenu isn't uniformely distributed in the population.
+    This is because income isn't uniformly distributed across the population.
 
 How should we deal with them?
 
@@ -88,4 +88,4 @@ How should we deal with them?
 
 In this exercise, you'll investigate six outlier cases and figure out what should be done in each one.
 
-<iframe src="./outlier_case_files.html" width="100%" height="900" style="border: none"></iframe>
+<iframe title="Investigate outlier cases" src="./outlier_case_files.html" width="100%" height="900" style="border: none"></iframe>

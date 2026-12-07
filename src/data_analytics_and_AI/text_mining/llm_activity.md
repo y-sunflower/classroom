@@ -24,13 +24,13 @@ The classifier has only two possible answers. For the LLM activity, we'll allow 
 
     If two people disagree about a label, how should we decide whether the model is wrong?
 
-    <span class="answer">Start by checking the labeling instructions and the review together. Sometimes the instructions need improving. A human label is a judgment too and disagreement isn't necessarily a model failure.</span>
+    <span class="answer">Start by checking the labeling instructions and the review together. Sometimes the instructions need improving. A human label is a judgment too, and disagreement isn't necessarily a model failure.</span>
 
 ## Start with a basic prompt
 
 ### Example
 
-In Positron, you can easily retrieve raw texts by right clicking on `review_challenge.csv` > `Open with` > `Text Editor`.
+In Positron, you can easily view the raw text by right-clicking on `review_challenge.csv` > `Open with` > `Text Editor`.
 
 Copy this into a new conversation, followed by reviews **C01, C06, C09, C12, C17, and C19** from `review_challenge.csv`. This selection includes different kinds of sentiment:
 
@@ -202,4 +202,4 @@ https://typesafe.ai/blog/introducing-system-one-models-and-jev
 
 - Demo: OpenAI
 
-<iframe width="100%" height="450" src="https://www.youtube.com/embed/FB6oCmrIj-Y?si=4MsX_K0FyzLfydCm" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe width="100%" height="450" src="https://www.youtube.com/embed/FB6oCmrIj-Y?si=4MsX_K0FyzLfydCm" title="OpenAI demonstration" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>

@@ -4,6 +4,8 @@ icon: lucide/chart-column-increasing
 
 ```python exec="on" session="viz"
 import io
+import html
+from urllib.parse import quote
 import re
 
 import matplotlib
@@ -19,11 +21,11 @@ from plotnine import (
     scale_y_log10, theme, theme_minimal, theme_void, ylim
 )
 
-BLUE, ORANGE, GREY = "#315cce", "#e8875a", "#c9c9c9"
+BLUE, ORANGE, GREY = "#315cce", "#a44218", "#c9c9c9"
 FAMILIES = {
     "Distribution": "#315cce",
     "Correlation": "#8e5cc2",
-    "Ranking": "#e8875a",
+    "Ranking": "#a44218",
     "Part of a whole": "#2a9d8f",
     "Evolution": "#d1495b",
 }
@@ -45,19 +47,27 @@ THEME = theme_minimal() + theme(
 )
 
 
-def to_svg(fig):
+def to_svg(fig, description):
     buf = io.StringIO()
     fig.savefig(buf, format="svg", bbox_inches="tight", facecolor="white")
     plt.close(fig)
-    return re.sub(r"^.*?(?=<svg)", "", buf.getvalue(), flags=re.S)
+    markup = re.sub(r"^.*?(?=<svg)", "", buf.getvalue(), flags=re.S)
+    return markup.replace("<svg ", f'<svg role="img" aria-label="{html.escape(description, quote=True)}" ', 1)
 
 
-def svg(chart, width=6, height=3.5):
-    return to_svg((chart + theme(figure_size=(width, height))).draw())
+def svg(chart, width=6, height=3.5, description=""):
+    return to_svg((chart + theme(figure_size=(width, height))).draw(), description)
 
 
-def show(chart, width=6, height=3.5):
-    print(f'<div class="chart">{svg(chart, width, height)}</div>')
+def show(chart, description, width=6, height=3.5):
+    data = chart.data
+    csv_url = "data:text/csv;charset=utf-8," + quote(data.to_csv(index=False))
+    summary = data.describe(include="all").fillna("—").to_html(border=0)
+    print(f'<figure class="chart">{svg(chart, width, height, description)}'
+          f'<figcaption>{html.escape(description)}</figcaption></figure>'
+          f'<details><summary>Read the data summary</summary>'
+          f'<div class="chart-data" tabindex="0" role="region" aria-label="Data summary: {html.escape(description, quote=True)}">{summary}</div>'
+          f'<a href="{html.escape(csv_url, quote=True)}" download="chart-data.csv">Download the full data for this chart (CSV)</a></details>')
 
 
 def preview(df, n=4):
@@ -72,7 +82,7 @@ def preview(df, n=4):
 
 The right chart depends on **your data** and **your question**, not on taste. We'll use the framework from <a href="https://www.data-to-viz.com/" target="_blank">data-to-viz.com</a>.
 
-### start from the data
+### Start from the data
 
 <div class="grid cards" markdown>
 
@@ -126,10 +136,12 @@ The right chart depends on **your data** and **your question**, not on taste. We
 
 </div>
 
-### follow the tree
+### Follow the tree
 
 ```mermaid
 graph LR
+    accTitle: Choosing a chart
+    accDescr: Numeric distributions use histograms or density plots. Numeric relationships use scatter plots or heatmaps. Categories use bars, lollipops or part-of-whole charts. Numeric values within categories use box plots or violins. Time series use lines, areas or small multiples. Maps and networks use specialist diagrams.
   data{{What is your data?}}
   data --> num[Numeric]
   data --> cat[Categorical]
@@ -155,25 +167,25 @@ graph LR
 
   classDef distribution fill:#315cce,color:#fff,stroke:none
   classDef correlation fill:#8e5cc2,color:#fff,stroke:none
-  classDef ranking fill:#e8875a,color:#fff,stroke:none
-  classDef part fill:#2a9d8f,color:#fff,stroke:none
+  classDef ranking fill:#a44218,color:#fff,stroke:none
+  classDef part fill:#146b61,color:#fff,stroke:none
   classDef evolution fill:#d1495b,color:#fff,stroke:none
   class d1,d2 distribution
   class c1,c2 correlation
   class r1,r2 ranking
   class p1,p2 part
   class e1,e2 evolution
-  classDef other fill:#9e9e9e,color:#fff,stroke:none
+  classDef other fill:#595959,color:#fff,stroke:none
   class o1 other
 ```
 
-### the chart families
+### The chart families
 
 Each colour in the tree is a **family**: charts that answer the same kind of question.
 
 ```python exec="on" html="on" session="viz"
-def thumb(chart):
-    return svg(chart + theme_void() + theme(legend_position="none"), 2.4, 1.6)
+def thumb(chart, name):
+    return svg(chart + theme_void() + theme(legend_position="none"), 2.4, 1.6, f"{name}: example chart shape; see the labelled examples below for data.")
 
 
 monthly = (
@@ -232,33 +244,33 @@ gallery = {
     },
 }
 
-html = []
+gallery_html = []
 for family, charts in gallery.items():
     color = FAMILIES[family]
     figures = "".join(
-        f'<figure>{thumb(chart)}<figcaption>{name}</figcaption></figure>' for name, chart in charts.items()
+        f'<figure>{thumb(chart, name)}<figcaption>{name}</figcaption></figure>' for name, chart in charts.items()
     )
-    html.append(
+    gallery_html.append(
         f'<div class="chart-family" style="--family: {color}">'
         f'<p class="chart-family__name">{family}</p>'
         f'<div class="chart-gallery">{figures}</div></div>'
     )
-print("".join(html))
+print("".join(gallery_html))
 ```
 
 !!! tip "Not sure?"
 
     | You want to show... | Family |
     |---|---|
-    | how values are **spread** | <span style="color:#315cce">**Distribution**</span> |
-    | if two numbers **move together** | <span style="color:#8e5cc2">**Correlation**</span> |
-    | which group is **bigger** | <span style="color:#e8875a">**Ranking**</span> |
-    | how a total is **split** | <span style="color:#2a9d8f">**Part of a whole**</span> |
-    | how something **changes over time** | <span style="color:#d1495b">**Evolution**</span> |
+    | how values are **spread** | **Distribution** |
+    | if two numbers **move together** | **Correlation** |
+    | which group is **bigger** | **Ranking** |
+    | how a total is **split** | **Part of a whole** |
+    | how something **changes over time** | **Evolution** |
 
 ## Pick the chart
 
-!!! question ""
+!!! question "Try it yourself"
 
     For each question below:
 
@@ -266,7 +278,7 @@ print("".join(html))
     - Follow the tree and pick a chart.
     - Only then, open the **Reveal** block.
 
-### the basket size
+### The basket size
 
 **How much do customers spend per transaction?**
 
@@ -283,13 +295,14 @@ preview(sales.select("transaction_id", "date", "transaction_total"))
         ggplot(sales.to_pandas(), aes("transaction_total"))
         + geom_histogram(binwidth=10, fill=BLUE, color="white")
         + labs(x="Transaction total (€)", y="Transactions")
-        + THEME
+        + THEME,
+        description="Histogram of transaction totals in euros, showing how many transactions fall into each €10 interval.",
     )
     ```
 
 ---
 
-### traffic sources
+### Traffic sources
 
 **Which traffic source brings the most visits to the website?**
 
@@ -309,13 +322,14 @@ preview(visits.select("visit_id", "visit_date", "traffic_source"))
         + geom_col(fill=ORANGE)
         + coord_flip()
         + labs(x="", y="Visits")
-        + THEME
+        + THEME,
+        description="Horizontal bar chart ranking traffic sources by their number of website visits.",
     )
     ```
 
 ---
 
-### website traffic
+### Website traffic
 
 **How many visits does the website get each week?**
 
@@ -340,13 +354,14 @@ preview(visits.select("visit_id", "visit_date", "traffic_source").sort("visit_da
         + geom_line(color="#d1495b", size=1)
         + labs(x="", y="Visits")
         + ylim(140, 250)
-        + THEME
+        + THEME,
+        description="Line chart showing website visits per week in 2025.",
     )
     ```
 
 ---
 
-### price vs sales
+### Price vs sales
 
 **Do expensive products sell less?**
 
@@ -369,13 +384,14 @@ preview(units)
         ggplot(units.to_pandas(), aes("list_price", "units_sold"))
         + geom_point(color="#8e5cc2", size=3, alpha=0.8)
         + labs(x="List price (€)", y="Units sold")
-        + THEME
+        + THEME,
+        description="Scatter plot comparing each product’s list price in euros with its total units sold.",
     )
     ```
 
 ---
 
-### delivery issues
+### Delivery issues
 
 **Do customers with more delivery issues give lower satisfaction scores?**
 
@@ -395,13 +411,14 @@ preview(food.select("subscription_level", "delivery_issues_6m", "satisfaction_sc
         ggplot(issues, aes("delivery_issues_6m", "satisfaction_score"))
         + geom_boxplot(fill=BLUE, color="#1d3a85", alpha=0.85)
         + labs(x="Delivery issues (last 6 months)", y="Satisfaction score")
-        + THEME
+        + THEME,
+        description="Box plots comparing satisfaction scores for each number of delivery issues in the last six months.",
     )
     ```
 
 ---
 
-### returns by channel
+### Returns by channel
 
 **For each sales channel, what share of transactions is returned?**
 
@@ -424,7 +441,8 @@ preview(sales.select("transaction_id", "sales_channel", "return_status"))
         + coord_flip()
         + scale_fill_manual(values=["#c6e8e3", "#7cc8bd", "#2a9d8f"])
         + labs(x="", y="Share of transactions", fill="Return")
-        + THEME
+        + THEME,
+        description="Stacked bars comparing the shares of full, partial and unreturned transactions by sales channel.",
     )
     ```
 
@@ -438,7 +456,7 @@ preview(sales.select("transaction_id", "sales_channel", "return_status"))
     - Pick a better chart with the tree.
     - Open the **Reveal** block to compare.
 
-### revenue pie
+### Revenue pie
 
 ```python exec="on" html="on" session="viz"
 pie_data = monthly.copy()
@@ -450,7 +468,8 @@ ax.pie(
     wedgeprops={"edgecolor": "white"},
 )
 ax.set_title("Revenue per month in 2025", loc="left", fontweight="bold")
-print(f'<div class="chart chart--small">{to_svg(fig)}</div>')
+print(f'<div class="chart chart--small">{to_svg(fig, "Pie chart dividing annual revenue into twelve monthly slices; comparing month-to-month changes is difficult.")}</div>')
+print(pie_data.to_html(index=False, border=0))
 ```
 
 ??? success "Reveal"
@@ -465,13 +484,14 @@ print(f'<div class="chart chart--small">{to_svg(fig)}</div>')
         + MONTH_AXIS
         + EURO_K
         + labs(x="", y="Revenue (€)")
-        + THEME
+        + THEME,
+        description="Line chart showing total revenue in euros for each month of 2025.",
     )
     ```
 
 ---
 
-### connected categories
+### Connected categories
 
 ```python exec="on" html="on" session="viz"
 cat_revenue = (
@@ -487,7 +507,8 @@ show(
     + geom_point(color=BLUE, size=3)
     + EURO_K
     + labs(title="Revenue per category", x="", y="Revenue (€)")
-    + THEME
+    + THEME,
+    description="Line connecting revenue totals for alphabetically ordered product categories; the connections imply continuity between separate categories.",
 )
 ```
 
@@ -505,13 +526,14 @@ show(
         + coord_flip()
         + EURO_K
         + labs(title="Revenue per category", x="", y="Revenue (€)")
-        + THEME
+        + THEME,
+        description="Lollipop chart ranking product categories by total revenue in euros.",
     )
     ```
 
 ---
 
-### the average visit
+### The average visit
 
 ```python exec="on" html="on" session="viz"
 mean_time = visits.group_by("traffic_source").agg(time_spent=pl.col("time_spent").mean()).to_pandas()
@@ -520,7 +542,8 @@ show(
     + geom_col(fill=BLUE)
     + labs(title="Average time spent per visit", x="", y="Time spent (s)")
     + THEME
-    + theme(axis_text_x=element_text(rotation=30, ha="right"))
+    + theme(axis_text_x=element_text(rotation=30, ha="right")),
+    description="Bar chart showing the average visit duration for each traffic source; averages hide the range of visit lengths.",
 )
 ```
 
@@ -536,13 +559,14 @@ show(
         + scale_y_log10()
         + labs(x="", y="Time spent (s, log scale)")
         + THEME
-        + theme(axis_text_x=element_text(rotation=30, ha="right"))
+        + theme(axis_text_x=element_text(rotation=30, ha="right")),
+        description="Individual visit durations and box plots by traffic source on a logarithmic time scale; many short visits and a few very long ones.",
     )
     ```
 
 ---
 
-### spaghetti
+### Spaghetti
 
 ```python exec="on" html="on" session="viz"
 cat_monthly = (
@@ -559,6 +583,7 @@ show(
     + labs(title="Monthly revenue per product", x="", y="Revenue (€)", color="")
     + THEME
     + theme(legend_position="none"),
+    description="Monthly revenue per product: thirty overlapping lines make individual trends hard to follow.",
     height=4,
 )
 ```
@@ -582,6 +607,7 @@ show(
         + labs(title="Monthly revenue per category", x="", y="Revenue (€)")
         + THEME
         + theme(strip_text=element_text(size=11, ha="left", weight="bold")),
+        description="Small multiples of monthly revenue per category. Each panel highlights one category against the others in grey.",
         width=9,
         height=3,
     )

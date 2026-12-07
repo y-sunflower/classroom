@@ -8,6 +8,7 @@
   </head>
   <body data-model="linear" data-sample-count="300">
     <main class="playground">
+      <h1>Linear regression playground</h1>
       <section class="controls" aria-label="Model controls">
         <label class="control" for="noise">
           <span class="control-label"
@@ -46,11 +47,12 @@
           aria-describedby="hint"
         ></canvas>
       </div>
-      <div class="stats">
+      <div class="stats" aria-live="polite">
         <span class="stat" id="score-stat" hidden
           >R² <output id="score-output">—</output></span
         >
       </div>
+    <p id="hint">Change the noise and fit the model. The line estimates monthly spending from age; R² measures how closely the examples follow the line.</p>
     </main>
     <script src="./playground.js"></script>
   </body>

@@ -6,7 +6,7 @@ In this course we'll use [`polars`](https://pola.rs/), a famous dataframe librar
 
 ## Why not just use Excel?
 
-Excel is a bit more accessible than writing code when it comes to manipulating data because everything is very **visual** and **interactive**. Thing is, this also comes with important limitations:
+Excel is a bit more accessible than writing code when it comes to manipulating data because everything is very **visual** and **interactive**. The thing is, this also comes with important limitations:
 
 - 1M-row limit in Excel: insanely low
 - It's not meant for automation, reproducibility, scalability, composability, or integration
@@ -26,7 +26,7 @@ The #1 reason people use Excel is that it is (or rather, _seems_) simpler to use
 
 Instead, the best investment you could make is to understand how `polars` works in general and work with AI to handle the rest. **You'll never have privacy, performance, automation, or scalability issues**.
 
-## Install dataset
+## Download the dataset
 
 > **One row represents a completed transaction**. `transaction_id` is its unique ID. `gross_total` is the list-price total before discounts; `transaction_total` is after discounts and before refunds; `net_total` is after refunds. `discount_amount`, `refund_amount`, `returned_quantity`, `return_status`, and `return_date` describe discounts and returns. `sales_channel` identifies other sales, website sales, or campaign-attributed sales. `campaign_send_id` and `visit_id` connect attributed sales to their originating events.
 
@@ -36,7 +36,7 @@ Instead, the best investment you could make is to understand how `polars` works 
 
       Put the `sales.csv` file in the same folder as the project you created earlier.
 
-### Google colab
+### Google Colab
 
 ```py
 sales = pl.read_csv("https://raw.githubusercontent.com/y-sunflower/classroom/refs/heads/main/src/data_analytics_and_AI/data/sales.csv")
@@ -179,4 +179,4 @@ print(online_revenue)
 
 ### Exercise
 
-Chain operations to keep online sales, select the `product_name` and `quantity` columns, then group by product and calculate total units sold. Name the result `units_sold` and print the final table. Sort it in the ascending order.
+Chain operations to keep online sales, select the `product_name` and `quantity` columns, then group by product and calculate total units sold. Name the result `units_sold` and print the final table. Sort it in ascending order.

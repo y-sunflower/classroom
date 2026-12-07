@@ -4,16 +4,16 @@ icon: lucide/brain-circuit
 
 ## Goal
 
-We want to make it easy to know **what are the chances of a customer to churn**. For this, we need to:
+We want to make it easy to know **how likely a customer is to churn**. For this, we need to:
 
 - find the relevant data and clean it
 - train and evaluate multiple machine learning models
 - make it easy to use the best model _in production_
-- measure if it's financially viable to contact customers
+- measure whether it's financially viable to contact customers
 
 ## Churn data
 
-Here we'll use a new CSV file about **food delivery subscription**:
+Here we'll use a new CSV file about **food delivery subscriptions**:
 
 <csv-table src="../data/food_subscription.csv" caption="Food subscriptions" page-size="6"></csv-table>
 
@@ -46,12 +46,12 @@ print(f"Churn rate: {churn_rate:.2%}\n")
 - **target** (aka `y`) = whether the customer churned or not (1 = true, 0 = false)
 
 ```python exec="on" source="above" result="text" session="food-analysis"
-# The "churn" columns contain the info we want
+# The "churn" column contains the info we want
 y = df["churn"].to_numpy()
 print(f"Target (y): {y}\n")
 ```
 
-- **features** (aka `X`) = everything that can help us predict the target (time since subscribed, the kind of subcription, number of issues reported, etc)
+- **features** (aka `X`) = everything that can help us predict the target (time since subscribing, the kind of subscription, number of issues reported, etc)
 
 ```python exec="on" source="above" result="text" session="food-analysis"
 # Column names of features are everything, except "churn"

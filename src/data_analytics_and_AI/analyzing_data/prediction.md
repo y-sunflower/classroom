@@ -10,18 +10,18 @@ In marketing, many questions look like this:
 - which products should we suggest to customers?
 - who should we target for our ad campaign?
 
-In data / machine learning, those problems can be (partially?) solve using **prediction techniques**, especially with machine learning models. Those models look for patterns in examples, and for this we need:
+In data / machine learning, those problems can be (partially?) solved using **prediction techniques**, especially with machine learning models. Those models look for patterns in examples, and for this we need:
 
-- **Target**: which is the thing we want it to predict: probability of churn, expected spend, etc
-- **Features**: anything that can help us predict our target: time since subscribed, age, buying behaviors, etc
+- **Target**: the thing we want the model to predict: probability of churn, expected spend, etc
+- **Features**: anything that can help us predict our target: time since subscribing, age, buying behaviors, etc
 
 !!! important
 
-    In all of the examples below, all visualization are in 2d (or 3d), because otherwise we wouldn't be able to represent them. This means that we only have 1 or 2 features, but keep in mind that in the real world we often use much more features.
+    In all of the examples below, all visualizations are in 2D (or 3D), because otherwise we wouldn't be able to represent them. This means that we only have 1 or 2 features, but keep in mind that in the real world we often use many more features.
 
 ## Linear regression
 
-Linear regression is the most simple machine learning model. It uses a line to estimate a **number**.
+Linear regression is the simplest machine learning model. It uses a line to estimate a **number**.
 
 === "Playground"
 
@@ -33,6 +33,8 @@ Linear regression is the most simple machine learning model. It uses a line to e
 
     ``` mermaid
     graph LR
+        accTitle: Linear regression
+        accDescr: Past customers define a straight-line trend. A new customer’s age is used with that trend to estimate monthly spending.
       examples[Past customers] --> line[Find the trend in a straight line]
       age[New customer's age] --> line
       line --> estimate[Estimated monthly spending]
@@ -54,7 +56,7 @@ When we create a model, we need to find a way to **evaluate** it. Let's say we h
 
 > How can we know whether that value is accurate or not?
 
-For this, we often **split our dataset into 2 sets**: a train set and the test set.
+For this, we often **split our dataset into 2 sets**: a training set and a test set.
 
 <iframe title="Train and test split animation" src="./playgrounds/train-test-split.html" width="100%" height="620" style="border: none"></iframe>
 
@@ -72,6 +74,8 @@ Estimate the probability of one of two outcomes, such as a <span class="blue">pu
 
     ``` mermaid
     graph LR
+        accTitle: Logistic regression
+        accDescr: Past behaviour and purchases teach purchase patterns. New customer behaviour gives a purchase probability. Customers above the campaign threshold are included; others are left out.
       history[Past customer behavior and purchases] --> model[Learn purchase patterns]
       customer[New customer's behavior] --> model
       model --> probability[Estimated purchase probability]
@@ -106,6 +110,8 @@ A tree asks a sequence of simple questions about the features. Greater depth can
 
     ``` mermaid
     graph TD
+        accTitle: Decision tree
+        accDescr: A product-page visit leads to a question about recent email opens. Opening an email makes a purchase more likely; no visit makes it less likely.
       start{Visited the product page?}
       start -->|Yes| email{Opened a recent email?}
       start -->|No| unlikely[Less likely to purchase]
@@ -129,6 +135,8 @@ A forest combines predictions from many decision trees trained on slightly diffe
 
     ``` mermaid
     graph LR
+        accTitle: Random forest
+        accDescr: Different customer samples train separate trees. The combined votes give the forest prediction.
       customers[Past customers] --> sample1[Sample of customers]
       customers --> sample2[Another sample]
       customers --> sample3[Another sample]
@@ -157,6 +165,8 @@ K-nearest neighbors looks at the most similar examples nearby. Change the number
 
     ``` mermaid
     graph LR
+        accTitle: K-nearest neighbors
+        accDescr: Find the K closest past customers. If five of seven purchased, the purchase likelihood is about 71%.
       new[New customer] --> find[Find K closest examples]
       past[Past customers and their purchases] --> find
       find --> neighbors[Example: K = 7; 5 purchased, 2 did not]

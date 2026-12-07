@@ -53,7 +53,7 @@ for review in reviews.sample(5).to_dicts():
 
 ## Prepare a text column
 
-`"LOVE"`, `"Love"`, and `"love"` are differents. For counting words, we probably want to treat them as the same word.
+`"LOVE"`, `"Love"`, and `"love"` are different. For counting words, we probably want to treat them as the same word.
 
 Polars has a [`.str` namespace](https://docs.pola.rs/api/python/stable/reference/expressions/string.html) for operations on text. We'll start with `.str.to_lowercase()` and `.str.strip_chars()`, which removes whitespace at the beginning and end.
 

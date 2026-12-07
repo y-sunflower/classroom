@@ -12,16 +12,15 @@ Later expanded:
 
 ## Detecting bad charts
 
-!!! question ""
+!!! question "Try it yourself"
 
     Each image below is a real chart published by a newspaper, a TV channel or a media outlet. For each one:
 
     - Look at it and figure out what's wrong with it.
-    - Check your answer by openening the **Reveal** block.
+    - Check your answer by opening the **Reveal** block.
 
-###
-
-![](../image/bad-chart-2.webp)
+### The survey pie
+![Pie chart asking what the best part was: yes 73%, no 28%; the 73% slice occupies about a quarter of the pie.](../image/bad-chart-2.webp)
 
 ??? success "Reveal"
 
@@ -33,9 +32,8 @@ Later expanded:
 
 ---
 
-###
-
-![](../image/bad-chart-1.webp)
+### The growth comparison
+![Bar chart comparing 2011 and 2013, with a vertical axis starting at 155,000; the 2013 bar appears almost four times taller.](../image/bad-chart-1.webp)
 
 ??? success "Reveal"
 
@@ -43,9 +41,8 @@ Later expanded:
 
 ---
 
-###
-
-![](../image/bad-chart-3.webp)
+### The tilted pie
+![Tilted 3D pie: never 29%, every few months 42%, every few weeks 19%; front and back slices appear disproportionately sized.](../image/bad-chart-3.webp)
 
 ??? success "Reveal"
 
@@ -53,9 +50,8 @@ Later expanded:
 
 ---
 
-###
-
-![](../image/bad-chart-4.webp)
+### Gun deaths
+![Florida gun deaths chart with zero at the top and larger values below; deaths rise from about 520 to over 800 after 2005.](../image/bad-chart-4.webp)
 
 ??? success "Reveal"
 
@@ -65,9 +61,8 @@ Later expanded:
 
 ---
 
-###
-
-![](../image/bad-chart-5.webp)
+### Years in a pie
+![Pie chart with three slices representing different years, totalling 128%, and a margin of error in place of a source.](../image/bad-chart-5.webp)
 
 ??? success "Reveal"
 
@@ -75,9 +70,8 @@ Later expanded:
 
 ---
 
-###
-
-![](../image/bad-chart-6.jpg)
+### Global temperatures
+![Global average temperature since 1880 on a vertical axis from −10°F to 110°F, making the trend appear almost flat.](../image/bad-chart-6.jpg)
 
 ??? success "Reveal"
 
@@ -87,9 +81,8 @@ Later expanded:
 
 ---
 
-###
-
-![](../image/bad-chart-8.jpg)
+### The voting poll
+![Poll pie chart: yes 10% (53 votes) gets the large green slice; no 90% (517 votes) gets the small red slice.](../image/bad-chart-8.jpg)
 
 ??? success "Reveal"
 
@@ -97,30 +90,28 @@ Later expanded:
 
 ---
 
-###
-
-![](../image/bad-chart-9.jpg)
+### Concern over time
+![Chart of concern over time: April 2021 (48%) is on the left, 2020 (41%) in the middle, and October 2018 (52%) on the right; the vertical axis starts at 35%.](../image/bad-chart-9.jpg)
 
 ??? success "Reveal"
 
-    **Time goes backwards.** The x-axis goes from April 2021 on the left to October 2018 on the right. Read left to right (as everyone does), it looks like concern is rising to 52%. In reality, it went *down* from 52% (2018) to 41% (2020), then back up to 48% (2021).
+    **Time goes backwards.** The x-axis goes from April 2021 on the left to October 2018 on the right. Read left to right (as readers usually do in English), it looks like concern is rising to 52%. In reality, it went *down* from 52% (2018) to 41% (2020), then back up to 48% (2021).
 
     The y-axis also starts at 35%, and the dates are not evenly spaced.
 
 ---
 
-###
-
-Version A did a bad buzz (figure out why), so they change it for the Version B (still an issue not fixed):
+### Candidate polling
+Version A got bad publicity (figure out why), so they changed it to version B (which still has an issue):
 
 === "Version A"
 
-    ![](../image/bad-chart-7-bis.jpg)
+    ![Version A of a candidate polling bar chart. Bar heights do not consistently match their labelled percentages.](../image/bad-chart-7-bis.jpg)
 
 === "Version B"
 
-    ![](../image/bad-chart-7.jpg)
+    ![Version B of the candidate polling bar chart. Most bar heights have been corrected; the bar for Zemmour still does not match its percentage.](../image/bad-chart-7.jpg)
 
 ??? success "Reveal"
 
-    **Y axis scale.** Version A has important inconsistencies between numbers and height of the bars. Version fixed most of those, but still has a problem with Zemmour.
+    **Y-axis scale.** Version A has major inconsistencies between the numbers and the heights of the bars. Version B fixed most of those, but still has a problem with Zemmour.

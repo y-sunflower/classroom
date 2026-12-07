@@ -10,7 +10,7 @@ Now that we have our model saved to disk, let's see how we can:
 - define the inputs we want
 - make a prediction
 
-#### Load the model
+### Load the model
 
 ```python exec="on" source="above" session="use-model"
 import joblib
@@ -45,7 +45,7 @@ X = np.array([[
 ]], dtype=object)
 ```
 
-### Make prediction
+### Make a prediction
 
 ```python exec="on" source="above" session="use-model"
 probability = model.predict_proba(X)[0, list(model.classes_).index(1)]
@@ -55,11 +55,11 @@ print(f"Churn probability: {probability:.1%}")
 
 !!! question
 
-      What is the churn probability of someone who is a **vegetarian** with a **premium** subscription, been subscribed since **2 months**, **no issue delivery** in the last 6 months, **satisfaction of 1** and **without discount**?
+      What is the churn probability of someone who is a **vegetarian** with a **premium** subscription, has been subscribed for **2 months**, has had **no delivery issues** in the last 6 months, has a **satisfaction score of 1** and has used **no discount**?
 
 ## Web application
 
-This works well, but now let's say the CMO :material-information-outline:{ title="Chief Marketing Officer" } wants to be able to use that model too? Let's make a web app!
+This works well, but now let's say the CMO :material-information-outline:{ title="Chief Marketing Officer" } wants to be able to use that model too. Let's make a web app!
 
 !!! tip
 
@@ -92,7 +92,7 @@ uv run streamlit run app.py
 
 ### Exercise
 
-Change the code in `app.py` so that instead of asking for the name, it asks for the age. Use `st.number_input()` instead of `st.text_input()`. The code should display a different message depending on whether user is more than 20 yo or not.
+Change the code in `app.py` so that instead of asking for the name, it asks for the age. Use `st.number_input()` instead of `st.text_input()`. The code should display a different message depending on whether the user is over 20 years old.
 
 ## Integrate our model
 
@@ -121,7 +121,7 @@ def load_model():
 model = load_model()
 ```
 
-#### Ask for customer details
+### Ask for customer details
 
 Add a title and input widgets for the features.
 
@@ -140,7 +140,7 @@ boxes_skipped_6m = st.slider("Boxes skipped in the last 6 months", 0, 6, 0)
 discount_choice = st.selectbox("Used a discount?", ["No", "Yes"])
 ```
 
-#### Pass the inputs to the model
+### Pass the inputs to the model
 
 The model expects the features in the same order used during training. Add a button and arrange the selected values in that order.
 
@@ -161,7 +161,7 @@ if st.button("Predict churn", type="primary"):
     )
 ```
 
-#### Show the prediction
+### Show the prediction
 
 The model returns a probability for each class. Find the column for class `1` (churn) and display that probability, along with the model's yes-or-no prediction:
 
