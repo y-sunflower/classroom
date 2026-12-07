@@ -240,6 +240,17 @@ csv-table {
   max-width: 100%;
 }
 
+iframe.ethics-exposure-explorer {
+  display: block;
+  height: 560px;
+}
+
+@media (max-width: 740px) {
+  iframe.ethics-exposure-explorer {
+    height: 810px;
+  }
+}
+
 .chart--small svg {
   max-width: 24rem;
 }

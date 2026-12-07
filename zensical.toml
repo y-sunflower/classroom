@@ -35,6 +35,7 @@ nav = [
     { "Presenting data" = [
       { "Data visualization" = "data_analytics_and_AI/presenting_data_and_ethical_issues/data_visualization.md" },
       { "Designing charts" = "data_analytics_and_AI/presenting_data_and_ethical_issues/designing_charts.md" },
+      { "Ethics" = "data_analytics_and_AI/presenting_data_and_ethical_issues/ethics.md" },
     ] },
     { "Evaluation" = [
       { "Assessment" = "data_analytics_and_AI/evaluation/assessment.md" },

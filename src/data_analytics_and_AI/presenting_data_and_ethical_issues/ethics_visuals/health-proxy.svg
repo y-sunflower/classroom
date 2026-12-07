@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" role="img" aria-labelledby="title desc">
+  <title id="title">The spending proxy selected fewer Black patients</title>
+  <desc id="desc">At the top 3 percent risk threshold, Black patients were 17.7 percent of those selected by the spending proxy. After correcting the proxy to reflect health need, they were 46.5 percent. Horizontal bars use a scale from zero to fifty percent.</desc>
+  <rect x="1" y="1" width="958" height="358" rx="18" fill="#ffffff" stroke="#d7dee8" stroke-width="2"/>
+  <g font-family="Inter, Arial, sans-serif" fill="#172033">
+    <text x="42" y="48" font-size="27" font-weight="700">The target changed who was selected</text>
+    <text x="42" y="79" font-size="18" fill="#475569">Black share of selected patients at the top 3% risk threshold</text>
+    <g font-size="17" fill="#475569" text-anchor="middle">
+      <text x="330" y="125">0%</text><text x="428" y="125">10%</text><text x="526" y="125">20%</text>
+      <text x="624" y="125">30%</text><text x="722" y="125">40%</text><text x="820" y="125">50%</text>
+    </g>
+    <g stroke="#dfe5ec" stroke-width="1">
+      <line x1="330" y1="137" x2="330" y2="299"/><line x1="428" y1="137" x2="428" y2="299"/>
+      <line x1="526" y1="137" x2="526" y2="299"/><line x1="624" y1="137" x2="624" y2="299"/>
+      <line x1="722" y1="137" x2="722" y2="299"/><line x1="820" y1="137" x2="820" y2="299"/>
+    </g>
+    <text x="42" y="190" font-size="19" font-weight="600">Spending as proxy</text>
+    <rect x="330" y="164" width="173.5" height="38" rx="7" fill="#285b82"/>
+    <text x="515" y="190" font-size="20" font-weight="700">17.7%</text>
+    <text x="42" y="260" font-size="19" font-weight="600">Proxy corrected for need</text>
+    <rect x="330" y="234" width="455.7" height="38" rx="7" fill="#9a5700"/>
+    <text x="797" y="260" font-size="20" font-weight="700">46.5%</text>
+    <text x="42" y="326" font-size="15" fill="#475569">The researchers corrected the predicted target; the threshold stayed at 3%.</text>
+  </g>
+</svg>

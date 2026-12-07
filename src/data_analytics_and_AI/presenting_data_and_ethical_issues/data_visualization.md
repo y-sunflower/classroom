@@ -72,15 +72,14 @@ chart = (
 print(interactive(chart, hover_nearest=True) + to_iframe(height=540, title="The Datasaurus dozen"))
 ```
 
-## Chart detective
+## Detecting bad charts
 
 !!! question ""
 
-    Each exhibit below is a real chart published by a newspaper, a TV channel or a media outlet. For each one:
+    Each image below is a real chart published by a newspaper, a TV channel or a media outlet. For each one:
 
-    - Look at it carefully and write down what's wrong with it.
-    - Ask yourself: what would a reader take away from it, and is that true?
-    - Only then, open the **Reveal** block to check your answer.
+    - Look at it and figure out what's wrong with it.
+    - Check your answer by openening the **Reveal** block.
 
 ### the Super Bowl poll
 
