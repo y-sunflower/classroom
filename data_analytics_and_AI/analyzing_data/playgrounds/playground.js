@@ -30,6 +30,8 @@
   let resizeObserver = null;
   let probabilityTooltip = null;
 
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
   function setDetail(text) {
     if (detail) detail.textContent = text;
   }
@@ -181,10 +183,13 @@
     hideProbabilityTooltip();
     scoreOutput.textContent = "—";
     scoreStat.hidden = true;
+    const queryResult = document.getElementById("query-result");
+    if (queryResult) queryResult.textContent = "Fit the model to inspect a point.";
     fitButton.disabled = false;
     fitButton.innerHTML =
       'Fit model <span class="arrow" aria-hidden="true">↗</span>';
     draw();
+    if (typeof updateDataTable === "function") updateDataTable();
   }
 
   function fitRegression() {
@@ -424,7 +429,7 @@
     context.fillRect(0, 0, WIDTH, HEIGHT);
     context.strokeStyle = "#eef2f7";
     context.lineWidth = 1;
-    context.fillStyle = "#7b8798";
+    context.fillStyle = "#475569";
     context.font = "10px Inter, ui-sans-serif, system-ui, sans-serif";
     context.textAlign = "center";
     context.textBaseline = "top";
@@ -516,7 +521,7 @@
     points.forEach(function (point) {
       context.beginPath();
       context.arc(chartX(point.x), chartY(point.y), 3.7, 0, Math.PI * 2);
-      context.fillStyle = "#e8875a";
+      context.fillStyle = "#ad4b20";
       context.fill();
       context.strokeStyle = "#fff";
       context.lineWidth = 1;
@@ -529,8 +534,9 @@
     drawClassificationBackground(alpha === undefined ? 1 : alpha);
     points.forEach(function (point) {
       context.beginPath();
-      context.arc(chartX(point.x), chartY(point.y), 3.8, 0, Math.PI * 2);
-      context.fillStyle = point.label === 1 ? "#315cce" : "#e8875a";
+      if (point.label === 1) context.arc(chartX(point.x), chartY(point.y), 3.8, 0, Math.PI * 2);
+      else context.rect(chartX(point.x) - 3.8, chartY(point.y) - 3.8, 7.6, 7.6);
+      context.fillStyle = point.label === 1 ? "#315cce" : "#ad4b20";
       context.fill();
       context.strokeStyle = "#fff";
       context.lineWidth = 1;
@@ -641,7 +647,7 @@
       let start = 0;
       function reveal(timestamp) {
         if (!start) start = timestamp;
-        const progress = Math.min(1, (timestamp - start) / 420);
+        const progress = reducedMotion ? 1 : Math.min(1, (timestamp - start) / 420);
         drawClassification(progress);
         if (progress < 1) window.requestAnimationFrame(reveal);
         else showQueryPrediction();
@@ -667,6 +673,8 @@
         window.requestAnimationFrame(reveal);
       }
       showQueryPrediction();
+      updateDataTable();
+      inspectQuery();
     }, 140);
   }
 
@@ -699,10 +707,52 @@
     )
       return;
     query = { x: domainX(pixelX), y: domainY(pixelY) };
+    queryX.value = query.x.toFixed(2);
+    queryY.value = query.y.toFixed(2);
+    inspectQuery();
     draw();
     if (model) showQueryPrediction();
   });
 
+
+  // Native controls provide the same point inspection as the pointer interaction.
+  const inspection = document.createElement("section");
+  inspection.setAttribute("aria-label", "Inspect a point");
+  inspection.innerHTML = '<div class="query-controls"><label>X coordinate<input id="query-x" type="number" step="0.01"></label><label>Y coordinate<input id="query-y" type="number" step="0.01"></label><button type="button" id="inspect-point">Inspect point</button></div><p id="query-result" role="status">Fit the model to inspect a point.</p>';
+  if (modelName !== "linear") canvas.closest("main").append(inspection);
+  const queryX = inspection.querySelector("#query-x");
+  const queryY = inspection.querySelector("#query-y");
+  [queryX, queryY].forEach((input, index) => {
+    input.min = index ? range.yMin : range.xMin;
+    input.max = index ? range.yMax : range.xMax;
+    input.value = 0;
+  });
+  function inspectQuery() {
+    if (modelName === "linear") return;
+    if (!queryX.reportValidity() || !queryY.reportValidity()) return;
+    query = { x: Number(queryX.value), y: Number(queryY.value) };
+    const result = inspection.querySelector("#query-result");
+    if (!model) { result.textContent = "Fit the model to inspect this point."; return; }
+    const probability = probabilityAt(query.x, query.y);
+    result.textContent = "At X = " + query.x + ", Y = " + query.y + ": class 1 " + Math.round(probability * 100) + "%, class 2 " + Math.round((1 - probability) * 100) + "%.";
+    draw();
+  }
+  inspection.querySelector("button").addEventListener("click", inspectQuery);
+  queryX.required = queryY.required = true;
+  const dataDetails = document.createElement("details");
+  dataDetails.innerHTML = '<summary>Read chart data</summary><div class="data-scroll" tabindex="0" role="region" aria-label="Chart data"><table><caption>Examples and fitted predictions</caption><thead><tr><th scope="col">X</th><th scope="col">Y</th><th scope="col">Class</th><th scope="col">Prediction</th></tr></thead><tbody></tbody></table></div>';
+  canvas.closest("main").append(dataDetails);
+  function updateDataTable() {
+    if (!dataDetails.open) return;
+    const body = dataDetails.querySelector("tbody");
+    body.replaceChildren(...points.map(point => {
+      const row = document.createElement("tr");
+      const prediction = !model ? "Fit model first" : modelName === "linear" ? (model.intercept + model.slope * point.x).toFixed(2) : "Class 1: " + Math.round(probabilityAt(point.x, point.y) * 100) + "%";
+      [point.x.toFixed(2), point.y.toFixed(2), point.label === undefined ? "—" : point.label === 1 ? "1" : "2", prediction].forEach(value => { const cell = document.createElement("td"); cell.textContent = value; row.append(cell); });
+      return row;
+    }));
+  }
+  dataDetails.addEventListener("toggle", updateDataTable);
   setOutputs();
   prepareData();
   if (window.ResizeObserver) {

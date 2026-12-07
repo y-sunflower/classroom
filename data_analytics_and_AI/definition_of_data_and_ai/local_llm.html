@@ -2,6 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <title>Try a language model offline</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <style>
@@ -66,15 +67,18 @@
   </head>
 
   <body>
-    <h3>Change the question below to whatever you want</h3>
+    <main>
+    <h1>Try a language model offline</h1>
+    <label for="prompt">Change the question below to whatever you want</label>
 
     <textarea id="prompt">Which one is better: cheese or pesto sauce?</textarea>
 
     <button id="generate" disabled>Loading model...</button>
 
-    <div id="status">Initializing...</div>
+    <div id="status" role="status">Initializing...</div>
 
-    <div id="output"></div>
+    <div id="output" role="region" aria-label="Model response" aria-busy="false" tabindex="0"></div>
+    </main>
 
     <script type="module">
       const status = document.getElementById("status");
@@ -208,6 +212,7 @@
 
           generatedCharacters += data.text.length;
         } else if (data.type === "done") {
+          output.setAttribute("aria-busy", "false");
           const seconds = (performance.now() - start) / 1000;
 
           status.textContent =
@@ -219,6 +224,7 @@
 
           button.disabled = false;
         } else if (data.type === "error") {
+          output.setAttribute("aria-busy", "false");
           console.error(data.error);
 
           status.textContent = "Error";
@@ -231,6 +237,7 @@
 
       button.addEventListener("click", () => {
         output.textContent = "";
+        output.setAttribute("aria-busy", "true");
 
         generatedCharacters = 0;
 

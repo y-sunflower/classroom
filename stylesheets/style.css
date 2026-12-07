@@ -240,6 +240,17 @@ csv-table {
   max-width: 100%;
 }
 
+iframe.ethics-exposure-explorer {
+  display: block;
+  height: 560px;
+}
+
+@media (max-width: 740px) {
+  iframe.ethics-exposure-explorer {
+    height: 810px;
+  }
+}
+
 .chart--small svg {
   max-width: 24rem;
 }
@@ -288,3 +299,35 @@ csv-table {
   margin: 0.3em 0 0;
   max-width: none;
 }
+
+/* Keep emphasis and controls readable in both colour schemes. */
+.orange { color: #a44218; }
+[data-md-color-scheme="slate"] .blue { color: #a5b4fc; }
+[data-md-color-scheme="slate"] .orange { color: #ffb38a; }
+.chart-family__name { color: var(--md-default-fg-color); }
+.md-typeset iframe { max-width: 100%; }
+.csv-table__toolbar { flex-wrap: wrap; }
+.csv-table__summary, .csv-table__status { color: var(--csv-text); }
+.csv-table input[type="search"] { border-color: var(--csv-text); }
+.csv-table input[type="search"]:focus-visible { outline: 2px solid var(--csv-text); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+.csv-table__simple, .chart-data { overflow: auto; max-width: 100%; }
+.csv-table details button { border: 1px solid currentColor; border-radius: 0.3rem; padding: 0.4rem; margin: 0.5rem 0; }
+.csv-table details button:focus-visible, .csv-table__simple:focus-visible, .chart-data:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+[data-md-color-scheme="default"] .md-nav__link--active { color: #3349ba !important; }
+[data-md-color-scheme="slate"] .md-nav__link--active { color: #b6c4ff !important; }
+[data-md-color-scheme="default"] .highlight .hll { background: #f2f4ff; }
+[data-md-color-scheme="slate"] .highlight .hll { background: #252735; }
+
+[data-md-color-scheme="slate"] .tabbed-labels > label { color: #b7bac5 !important; }
+[data-md-color-scheme="slate"] .md-path__link { color: #b7bac5; }
+.md-typeset .md-typeset__scrollwrap { margin-left: 0; margin-right: 0; max-width: 100%; overflow: auto; }
+.md-typeset .md-typeset__table { display: block; max-width: 100%; padding: 0; }
+.md-typeset__scrollwrap:focus-visible, .tabbed-labels a:focus-visible, pre > code:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+
+.chart--small svg { max-width: min(100%, 24rem); }
+.md-typeset .md-typeset__table > table { display: table; overflow: visible; }

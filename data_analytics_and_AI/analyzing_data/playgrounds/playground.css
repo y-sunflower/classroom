@@ -314,3 +314,17 @@ body[data-model="linear"] canvas {
     transition-duration: 0.01ms !important;
   }
 }
+
+h1 { font-size: 1.15rem; margin: 0 0 1rem; }
+.swatch.warm { border-radius: 0; background: #ad4b20; }
+.legend { flex-wrap: wrap; white-space: normal; }
+.chart-heading { flex-wrap: wrap; }
+#hint, #split-hint { color: #475569; font-size: 0.9rem; }
+.query-controls { display: flex; flex-wrap: wrap; gap: 1rem; margin: 1rem 0; }
+.query-controls input { display: block; width: 7rem; border: 1px solid #475569; padding: 0.4rem; font: inherit; }
+button:focus-visible, input:focus-visible, summary:focus-visible, .data-scroll:focus-visible { outline: 3px solid #172033; outline-offset: 3px; }
+.data-scroll { overflow: auto; max-height: 20rem; }
+table { border-collapse: collapse; width: 100%; }
+caption { text-align: left; font-weight: bold; }
+th, td { padding: 0.4rem; text-align: left; border-bottom: 1px solid #64748b; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

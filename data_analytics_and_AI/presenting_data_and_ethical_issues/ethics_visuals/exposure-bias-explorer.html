@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Exposure and click logs</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+        color: #172033;
+        background: #ffffff;
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; }
+      main { max-width: 1040px; margin: auto; padding: 18px; }
+      h1 { font-size: 1.35rem; margin: 0 0 0.4rem; }
+      p { line-height: 1.5; margin: 0.4rem 0 1rem; }
+      .control {
+        background: #f3f6fa;
+        border: 1px solid #d6dfeb;
+        border-radius: 12px;
+        padding: 14px 16px;
+        margin: 16px 0;
+      }
+      label { display: block; font-weight: 650; }
+      output { font-variant-numeric: tabular-nums; }
+      input[type="range"] { display: block; width: 100%; margin: 12px 0 4px; accent-color: #285b82; }
+      input[type="range"]:focus-visible { outline: 3px solid #172033; outline-offset: 3px; }
+      .ends { display: flex; justify-content: space-between; color: #475569; font-size: 0.82rem; }
+      .panels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+      article { border: 1px solid #d6dfeb; border-radius: 12px; padding: 14px; min-width: 0; }
+      h2 { font-size: 1rem; margin: 0; }
+      .sub { min-height: 2.8em; color: #475569; font-size: 0.83rem; }
+      .row { display: grid; grid-template-columns: 58px minmax(50px, 1fr) 48px; gap: 8px; align-items: center; margin: 14px 0; font-size: 0.83rem; }
+      .group { font-weight: 600; }
+      .track { height: 18px; border-radius: 4px; background: #e8edf3; overflow: hidden; }
+      .bar { height: 100%; min-width: 2px; border-radius: 4px; transition: width 180ms ease; }
+      .a { background: #285b82; }
+      .b { background: #9a5700; }
+      .value { text-align: right; font-variant-numeric: tabular-nums; font-weight: 650; }
+      .takeaway { background: #f3f6fa; border-left: 4px solid #285b82; border-radius: 5px; padding: 12px 14px; margin-top: 14px; }
+      .note { color: #475569; font-size: 0.82rem; margin: 12px 0 0; }
+      @media (max-width: 680px) { .panels { grid-template-columns: 1fr; } .sub { min-height: 0; } }
+      @media (prefers-reduced-motion: reduce) { .bar { transition: none; } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>What does a click tell us?</h1>
+      <p>Change group B's share of 1,000 impressions. Both groups have the same 10% click rate in this toy example.</p>
+
+      <div class="control">
+        <label for="exposure">Share of impressions shown to group B: <output id="share" for="exposure">20%</output></label>
+        <input id="exposure" type="range" min="10" max="90" step="5" value="20" aria-describedby="range-help" />
+        <div class="ends" id="range-help"><span>10% shown to B</span><span>90% shown to B</span></div>
+      </div>
+
+      <div class="panels" aria-label="Comparison of exposure and click measures">
+        <article>
+          <h2>Impression share</h2>
+          <p class="sub">How often each group gets shown an item</p>
+          <div class="row"><span class="group">Group A</span><div class="track"><div id="exposure-a" class="bar a"></div></div><span id="exposure-a-value" class="value"></span></div>
+          <div class="row"><span class="group">Group B</span><div class="track"><div id="exposure-b" class="bar b"></div></div><span id="exposure-b-value" class="value"></span></div>
+        </article>
+
+        <article>
+          <h2>Share of clicks</h2>
+          <p class="sub">What a log of click totals alone suggests</p>
+          <div class="row"><span class="group">Group A</span><div class="track"><div id="click-a" class="bar a"></div></div><span id="click-a-value" class="value"></span></div>
+          <div class="row"><span class="group">Group B</span><div class="track"><div id="click-b" class="bar b"></div></div><span id="click-b-value" class="value"></span></div>
+        </article>
+
+        <article>
+          <h2>Click rate</h2>
+          <p class="sub">Clicks divided by impressions shown</p>
+          <div class="row"><span class="group">Group A</span><div class="track"><div id="rate-a" class="bar a"></div></div><span class="value">10%</span></div>
+          <div class="row"><span class="group">Group B</span><div class="track"><div id="rate-b" class="bar b"></div></div><span class="value">10%</span></div>
+        </article>
+      </div>
+
+      <p id="takeaway" class="takeaway" role="status" aria-live="polite"></p>
+      <p class="note">Synthetic illustration: each group has the same response rate. A click-only log hides how many opportunities each group received; real systems can also be affected by position, context, and other factors.</p>
+    </main>
+    <script>
+      const slider = document.getElementById("exposure");
+      const share = document.getElementById("share");
+      const setBar = (id, value) => { document.getElementById(id).style.width = `${value}%`; };
+      const setText = (id, value) => { document.getElementById(id).textContent = value; };
+      function update() {
+        const b = Number(slider.value);
+        const a = 100 - b;
+        share.value = `${b}%`;
+        share.textContent = `${b}%`;
+        setBar("exposure-a", a);
+        setBar("exposure-b", b);
+        setText("exposure-a-value", `${a}%`);
+        setText("exposure-b-value", `${b}%`);
+        setBar("click-a", a);
+        setBar("click-b", b);
+        setText("click-a-value", `${a}%`);
+        setText("click-b-value", `${b}%`);
+        setBar("rate-a", 10);
+        setBar("rate-b", 10);
+        document.getElementById("takeaway").textContent = b === 50
+          ? "With equal exposure, the click totals look balanced too. If exposure shifts, click totals shift with it even though the click rate stays equal."
+          : `Group B receives ${b}% of impressions and ${b}% of clicks, despite the same 10% click rate. A system that reads click totals as preference could mistake exposure for interest.`;
+      }
+      slider.addEventListener("input", update);
+      update();
+    </script>
+  </body>
+</html>
