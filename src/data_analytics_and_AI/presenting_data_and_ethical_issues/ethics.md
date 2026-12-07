@@ -1,19 +1,11 @@
 ---
-icon: lucide/scale
+icon: lucide/chart-column-increasing
 ---
 
-## Fairness in data and AI
 
-Fairness is about how a decision system distributes opportunities, errors, and burdens. A model can be accurate on average and still repeat unequal treatment, overlook a group, or make a flawed decision look objective.
+Fairness in data/AI is about how a decision system distributes opportunities, errors, and burdens. A model can be accurate on average and still repeat unequal treatment, overlook a group, or make a flawed decision look objective.
 
 ## Cases that made fairness visible
-
-These cases come from admissions, hiring, criminal justice, and public services. Each shows how a system's data, target, or oversight can matter as much as its algorithm.
-
-```mermaid
-flowchart LR
-    A["1988 · St George's inquiry"] --> B["2016 · COMPAS analysis"] --> C["2018 · Amazon report"] --> D["2020 · SyRI ruling"]
-```
 
 <div class="grid cards" markdown>
 
@@ -35,9 +27,7 @@ flowchart LR
 
 </div>
 
-## Follow a decision through the system
-
-Fairness can be affected at every stage: the world shapes records, designers choose a target, a model produces a score, and institutions decide what to do with it. Outcomes can then change the next round of data.
+## Feedback loops
 
 ```mermaid
 flowchart LR
@@ -47,9 +37,9 @@ flowchart LR
     impact -->|"shapes future records"| records
 ```
 
-### A proxy can miss the goal
+### proxy ≠ goal
 
-A health system wanted to offer extra care to patients with complex needs. Its algorithm predicted future health-care spending, using cost as a stand-in for need. Researchers found that Black patients with the same risk score were sicker on average, because Black patients with comparable needs had historically received less care and generated lower costs.
+A health system wants to offer extra care to patients with complex needs. Its algorithm predicted future health-care spending, using **cost as a stand-in for need**. Researchers found that Black patients with the same risk score were sicker on average, because Black patients with comparable needs had historically received less care and generated lower costs.
 
 <figure>
   <img src="./ethics_visuals/health-proxy.svg" alt="At the top 3 percent risk threshold, Black patients made up 17.7 percent of those selected using a spending proxy and 46.5 percent after the proxy was corrected to better reflect health need." />

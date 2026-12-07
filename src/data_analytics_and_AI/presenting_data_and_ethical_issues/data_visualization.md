@@ -4,73 +4,11 @@ icon: lucide/chart-column-increasing
 
 ## Why do we make charts?
 
-```python exec="on" html="on"
-import polars as pl
-from plotnine import (
-    aes, element_text, facet_wrap, geom_point, geom_smooth,
-    ggplot, labs, theme, theme_minimal,
-)
-from plotnine.data import anscombe_quartet
-from ninejs import interactive, to_iframe
-
-anscombe = (
-    pl.from_pandas(anscombe_quartet)
-    .with_columns(tooltip=pl.format("x = {}<br>y = {}", "x", "y"))
-    .to_pandas()
-)
-
-chart = (
-    ggplot(anscombe, aes("x", "y"))
-    + geom_smooth(method="lm", se=False, color="steelblue", fullrange=True)
-    + geom_point(aes(tooltip="tooltip"), fill="orange", color="#8B4513", size=3)
-    + facet_wrap("dataset", ncol=2)
-    + labs(title="Anscombe's quartet", x="", y="")
-    + theme_minimal()
-    + theme(
-        figure_size=(7, 5.5),
-        plot_title=element_text(size=16, ha="left"),
-        strip_text=element_text(size=12),
-    )
-)
-
-print(interactive(chart, hover_nearest=True) + to_iframe(height=610, title="Anscombe's quartet"))
-```
+![Anscombe's quartet: four scatter plots with different patterns and similar regression lines.](../image/anscombe.png)
 
 Later expanded:
 
-```python exec="on" html="on"
-import polars as pl
-from plotnine import (
-    aes, element_text, facet_wrap, geom_point,
-    ggplot, labs, theme, theme_minimal,
-)
-from ninejs import interactive, to_iframe
-
-datasaurus = (
-    pl.read_csv("src/data_analytics_and_AI/data/datasaurus.csv")
-    .with_columns(tooltip=pl.format("{}<br>x = {}<br>y = {}", "dataset", "x", "y"))
-    .to_pandas()
-)
-
-chart = (
-    ggplot(
-        datasaurus,
-        aes("x", "y", color="dataset", tooltip="tooltip", hover_group="dataset"),
-    )
-    + geom_point(size=1.5)
-    + facet_wrap("dataset", ncol=5)
-    + labs(title="The Datasaurus dozen")
-    + theme_minimal()
-    + theme(
-        figure_size=(10, 6.5),
-        legend_position="none",
-        plot_title=element_text(size=16, ha="left"),
-        strip_text=element_text(size=12, ha="left"),
-    )
-)
-
-print(interactive(chart, hover_nearest=True) + to_iframe(height=540, title="The Datasaurus dozen"))
-```
+![The Datasaurus dozen: thirteen scatter plots with similar summary statistics and different shapes.](../image/datasaurus.png)
 
 ## Detecting bad charts
 
@@ -81,7 +19,7 @@ print(interactive(chart, hover_nearest=True) + to_iframe(height=540, title="The 
     - Look at it and figure out what's wrong with it.
     - Check your answer by openening the **Reveal** block.
 
-### the Super Bowl poll
+###
 
 ![](../image/bad-chart-2.webp)
 
@@ -95,7 +33,7 @@ print(interactive(chart, hover_nearest=True) + to_iframe(height=540, title="The 
 
 ---
 
-### border apprehensions
+###
 
 ![](../image/bad-chart-1.webp)
 
@@ -105,7 +43,7 @@ print(interactive(chart, hover_nearest=True) + to_iframe(height=540, title="The 
 
 ---
 
-### how often?
+###
 
 ![](../image/bad-chart-3.webp)
 
@@ -115,7 +53,7 @@ print(interactive(chart, hover_nearest=True) + to_iframe(height=540, title="The 
 
 ---
 
-### gun deaths in Florida
+###
 
 ![](../image/bad-chart-4.webp)
 
@@ -127,7 +65,7 @@ print(interactive(chart, hover_nearest=True) + to_iframe(height=540, title="The 
 
 ---
 
-### marijuana poll
+###
 
 ![](../image/bad-chart-5.webp)
 
@@ -137,7 +75,7 @@ print(interactive(chart, hover_nearest=True) + to_iframe(height=540, title="The 
 
 ---
 
-### climate change
+###
 
 ![](../image/bad-chart-6.jpg)
 
@@ -149,7 +87,7 @@ print(interactive(chart, hover_nearest=True) + to_iframe(height=540, title="The 
 
 ---
 
-### the election poll
+###
 
 ![](../image/bad-chart-8.jpg)
 
@@ -159,7 +97,7 @@ print(interactive(chart, hover_nearest=True) + to_iframe(height=540, title="The 
 
 ---
 
-### violent crime
+###
 
 ![](../image/bad-chart-9.jpg)
 
@@ -171,7 +109,7 @@ print(interactive(chart, hover_nearest=True) + to_iframe(height=540, title="The 
 
 ---
 
-### spot the difference
+###
 
 Version A did a bad buzz (figure out why), so they change it for the Version B (still an issue not fixed):
 
