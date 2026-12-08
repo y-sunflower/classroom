@@ -2096,8 +2096,8 @@ F_1 = 2 \cdot \frac{\text{Precision} \cdot \text{Recall}}{\text{Precision} + \te
 </span><span id="__span-0-4"><span class="n">y_proba</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict_proba</span><span class="p">(</span><span class="n">X_test</span><span class="p">)[:,</span> <span class="mi">1</span><span class="p">]</span>
 </span><span id="__span-0-5"><span class="nb">print</span><span class="p">(</span><span class="n">y_proba</span><span class="p">)</span>
 </span></code></pre></div>
-<p>[0 1 0 ... 0 0 0] </p>
-<p>[0.31190653 0.53650235 0.0502943  ... 0.20395268 0.18315897 0.22583383]</p>
+<p>[1 0 1 ... 0 0 0] </p>
+<p>[0.58649307 0.31315704 0.50298256 ... 0.32310021 0.12114745 0.12932179]</p>
 <h3 id="evaluate-our-predictions-against-the-test-set">Evaluate our predictions against the test set<a class="headerlink" href="#evaluate-our-predictions-against-the-test-set" title="Permanent link">&para;</a></h3>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><span class="n">accuracy</span> <span class="o">=</span> <span class="n">accuracy_score</span><span class="p">(</span><span class="n">y_test</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">)</span> <span class="o">*</span> <span class="mi">100</span>
 </span><span id="__span-0-2"><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Accuracy: </span><span class="si">{</span><span class="n">accuracy</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">%</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
@@ -2114,28 +2114,26 @@ F_1 = 2 \cdot \frac{\text{Precision} \cdot \text{Recall}}{\text{Precision} + \te
 </span><span id="__span-0-13"><span class="n">auc</span> <span class="o">=</span> <span class="n">roc_auc_score</span><span class="p">(</span><span class="n">y_test</span><span class="p">,</span> <span class="n">y_proba</span><span class="p">)</span> <span class="o">*</span> <span class="mi">100</span>
 </span><span id="__span-0-14"><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"AUC: </span><span class="si">{</span><span class="n">auc</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">%</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
 </span></code></pre></div>
-<p>Accuracy: 74.4%</p>
-<p>Precision: 60.6%</p>
-<p>Recall: 23.1%</p>
-<p>F1: 33.4%</p>
-<p>AUC: 71.5%</p>
+<p>Accuracy: 74.1%</p>
+<p>Precision: 64.5%</p>
+<p>Recall: 20.5%</p>
+<p>F1: 31.1%</p>
+<p>AUC: 71.7%</p>
 <details class="question" open="open">
 <summary>Assuming <strong>retention campaigns</strong> are cheap, which metrics are we the most interested in?</summary>
 <p><span class="answer">We can use recall and AUC here, while the other metrics have medium to low value.</span></p>
 </details>
 <h3 id="exercise">Exercise<a class="headerlink" href="#exercise" title="Permanent link">&para;</a></h3>
 <p>The default prediction uses a probability threshold of 0.5. Try thresholds of 0.3 and 0.7 using the predicted probabilities. For each threshold, calculate precision and recall, then explain which threshold better fits a retention team that can contact only a small number of customers.</p>
-<div class="language-py highlight"><pre><span></span><code><span id="__span-0-1"><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.metrics</span><span class="w"> </span><span class="kn">import</span> <span class="n">precision_score</span><span class="p">,</span> <span class="n">recall_score</span>
-</span><span id="__span-0-2">
-</span><span id="__span-0-3"><span class="k">for</span> <span class="n">threshold</span> <span class="ow">in</span> <span class="p">[</span><span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">]:</span>
-</span><span id="__span-0-4">    <span class="c1"># TODO: turn y_proba into yes/no predictions using this threshold</span>
-</span><span id="__span-0-5">    <span class="n">y_threshold</span> <span class="o">=</span> <span class="o">...</span>
-</span><span id="__span-0-6">
-</span><span id="__span-0-7">    <span class="nb">print</span><span class="p">(</span>
-</span><span id="__span-0-8">        <span class="n">threshold</span><span class="p">,</span>
-</span><span id="__span-0-9">        <span class="n">precision_score</span><span class="p">(</span><span class="n">y_test</span><span class="p">,</span> <span class="n">y_threshold</span><span class="p">,</span> <span class="n">zero_division</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span>
-</span><span id="__span-0-10">        <span class="n">recall_score</span><span class="p">(</span><span class="n">y_test</span><span class="p">,</span> <span class="n">y_threshold</span><span class="p">,</span> <span class="n">zero_division</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span>
-</span><span id="__span-0-11">    <span class="p">)</span>
+<div class="language-py highlight"><pre><span></span><code><span id="__span-0-1"><span class="k">for</span> <span class="n">threshold</span> <span class="ow">in</span> <span class="p">[</span><span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">]:</span>
+</span><span id="__span-0-2">    <span class="c1"># TODO: turn y_proba into yes/no predictions using this threshold</span>
+</span><span id="__span-0-3">    <span class="n">y_threshold</span> <span class="o">=</span> <span class="o">...</span>
+</span><span id="__span-0-4">
+</span><span id="__span-0-5">    <span class="nb">print</span><span class="p">(</span>
+</span><span id="__span-0-6">        <span class="n">threshold</span><span class="p">,</span>
+</span><span id="__span-0-7">        <span class="n">precision_score</span><span class="p">(</span><span class="n">y_test</span><span class="p">,</span> <span class="n">y_threshold</span><span class="p">,</span> <span class="n">zero_division</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span>
+</span><span id="__span-0-8">        <span class="n">recall_score</span><span class="p">(</span><span class="n">y_test</span><span class="p">,</span> <span class="n">y_threshold</span><span class="p">,</span> <span class="n">zero_division</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span>
+</span><span id="__span-0-9">    <span class="p">)</span>
 </span></code></pre></div>
 <h2 id="compare-models">Compare models<a class="headerlink" href="#compare-models" title="Permanent link">&para;</a></h2>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.ensemble</span><span class="w"> </span><span class="kn">import</span> <span class="n">RandomForestClassifier</span>
@@ -2180,10 +2178,10 @@ F_1 = 2 \cdot \frac{\text{Precision} \cdot \text{Recall}}{\text{Precision} + \te
 </span><span id="__span-0-40">        <span class="sa">f</span><span class="s2">"AUC </span><span class="si">{</span><span class="n">scores</span><span class="p">[</span><span class="s1">'auc'</span><span class="p">]</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2">"</span>
 </span><span id="__span-0-41">    <span class="p">)</span>
 </span></code></pre></div>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1">Logistic regression   accuracy 74.4% | precision 60.6% | recall 23.1% | F1 33.4% | AUC 71.5%
-</span><span id="__span-1-2">Random forest         accuracy 73.5% | precision 56.1% | recall 22.0% | F1 31.6% | AUC 69.3%
-</span><span id="__span-1-3">Decision tree         accuracy 73.4% | precision 54.7% | recall 24.4% | F1 33.8% | AUC 68.9%
-</span><span id="__span-1-4">K-nearest neighbors   accuracy 70.1% | precision 44.2% | recall 28.7% | F1 34.8% | AUC 62.8%
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1">Logistic regression   accuracy 74.1% | precision 64.5% | recall 20.5% | F1 31.1% | AUC 71.7%
+</span><span id="__span-1-2">Random forest         accuracy 72.7% | precision 56.0% | recall 21.2% | F1 30.7% | AUC 69.8%
+</span><span id="__span-1-3">Decision tree         accuracy 73.2% | precision 58.2% | recall 21.8% | F1 31.8% | AUC 69.8%
+</span><span id="__span-1-4">K-nearest neighbors   accuracy 69.4% | precision 44.5% | recall 28.3% | F1 34.6% | AUC 63.3%
 </span></code></pre></div>
 <h3 id="exercise_1">Exercise<a class="headerlink" href="#exercise_1" title="Permanent link">&para;</a></h3>
 <p>Change the decision tree's <code>max_depth</code> to 2 and then to 10. Compare its test-set recall and AUC with the original tree. Which setting would you recommend, and what might happen if the tree is too deep?</p>
