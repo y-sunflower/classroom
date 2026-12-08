@@ -4,7 +4,7 @@ icon: lucide/brain-circuit
 
 ## Data
 
-```python exec="on" source="above" session="train-models"
+``` python exec="on" source="above" session="train-models"
 import polars as pl
 
 df = pl.read_csv("src/data_analytics_and_AI/data/food_subscription.csv")
@@ -21,7 +21,7 @@ We'll use a very famous library called [`scikit-learn`](https://scikit-learn.org
 
 - Import a whole bunch of things
 
-```python exec="on" source="above" session="train-models"
+``` python exec="on" source="above" session="train-models"
 from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import train_test_split
 from sklearn.linear_model import LogisticRegression
@@ -39,14 +39,14 @@ from sklearn.metrics import (
 
 - Split train and test sets
 
-```python exec="on" source="above" session="train-models"
+``` python exec="on" source="above" session="train-models"
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25)
 ```
 
 !!! question
 
     If we have a dataset with 100 rows and 10 columns (9 features and 1 target) and we use `test_size=0.25`, what are the dimensions (number of rows and columns) of:
-    
+
     - `X_train`
     - `X_test`
     - `y_train`
@@ -54,7 +54,7 @@ X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25)
 
 - Create a `ColumnTransformer`
 
-```python exec="on" source="above" session="train-models"
+``` python exec="on" source="above" session="train-models"
 categorical_features = ["subscription_level", "food_preference"]
 categorical_columns = [
     i for i, col in enumerate(feature_columns) if col in categorical_features
@@ -81,9 +81,7 @@ preprocessor = ColumnTransformer(
 
 - Train (logistic regression)
 
-```python exec="on" source="above" session="train-models"
-from sklearn.pipeline import Pipeline
-
+``` python exec="on" source="above" session="train-models"
 model = Pipeline([("preprocessor", preprocessor), ("classifier", LogisticRegression())])
 model.fit(X_train, y_train)
 ```
@@ -100,7 +98,6 @@ model.fit(X_train, y_train)
 - TN = true negative
 - FP = false positive
 - FN = false negative
-
 
 === "Accuracy"
 
@@ -147,10 +144,9 @@ model.fit(X_train, y_train)
     - Measures how well a model distinguishes between positive and negative classes across different classification thresholds.
     - Particularly relevant when comparing binary classifiers **independently of a specific decision threshold**, such as in credit risk prediction.
 
-
 ### Let's make predictions
 
-```python exec="on" source="above" session="train-models"
+``` python exec="on" source="above" session="train-models"
 y_pred = model.predict(X_test)
 print(y_pred, "\n")
 
@@ -160,7 +156,7 @@ print(y_proba)
 
 ### Evaluate our predictions against the test set
 
-```python exec="on" source="above" session="train-models"
+``` python exec="on" source="above" session="train-models"
 accuracy = accuracy_score(y_test, y_pred) * 100
 print(f"Accuracy: {accuracy:.1f}%\n")
 
@@ -185,7 +181,7 @@ print(f"AUC: {auc:.1f}%\n")
 
 The default prediction uses a probability threshold of 0.5. Try thresholds of 0.3 and 0.7 using the predicted probabilities. For each threshold, calculate precision and recall, then explain which threshold better fits a retention team that can contact only a small number of customers.
 
-```py
+``` py
 from sklearn.metrics import precision_score, recall_score
 
 for threshold in [0.3, 0.5, 0.7]:
@@ -201,7 +197,7 @@ for threshold in [0.3, 0.5, 0.7]:
 
 ## Compare models
 
-```python exec="on" source="above" result="text" session="train-models"
+``` python exec="on" source="above" result="text" session="train-models"
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.tree import DecisionTreeClassifier
@@ -255,7 +251,7 @@ Change the decision tree's `max_depth` to 2 and then to 10. Compare its test-set
 
     `joblib` is a Python library that, among other things, lets us **save** a model to disk in order to **reuse it later**.
 
-```python exec="on" source="above" session="train-models"
+``` python exec="on" source="above" session="train-models"
 import joblib
 
 joblib.dump(model, "src/data_analytics_and_AI/analyzing_data/exercise_model.joblib")
