@@ -182,8 +182,6 @@ print(f"AUC: {auc:.1f}%\n")
 The default prediction uses a probability threshold of 0.5. Try thresholds of 0.3 and 0.7 using the predicted probabilities. For each threshold, calculate precision and recall, then explain which threshold better fits a retention team that can contact only a small number of customers.
 
 ``` py
-from sklearn.metrics import precision_score, recall_score
-
 for threshold in [0.3, 0.5, 0.7]:
     # TODO: turn y_proba into yes/no predictions using this threshold
     y_threshold = ...
