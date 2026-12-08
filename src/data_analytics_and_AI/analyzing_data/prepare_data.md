@@ -33,6 +33,8 @@ import polars as pl
 df = pl.read_csv("https://y-sunflower.github.io/classroom/data_analytics_and_AI/data/food_subscription.csv")
 ```
 
+- Positron
+
 ``` python exec="on" source="above" result="text" session="food-analysis"
 import polars as pl
 
