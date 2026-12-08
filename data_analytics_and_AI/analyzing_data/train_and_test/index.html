@@ -2025,10 +2025,8 @@
 <ul>
 <li>Train (logistic regression)</li>
 </ul>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.pipeline</span><span class="w"> </span><span class="kn">import</span> <span class="n">Pipeline</span>
-</span><span id="__span-0-2">
-</span><span id="__span-0-3"><span class="n">model</span> <span class="o">=</span> <span class="n">Pipeline</span><span class="p">([(</span><span class="s2">"preprocessor"</span><span class="p">,</span> <span class="n">preprocessor</span><span class="p">),</span> <span class="p">(</span><span class="s2">"classifier"</span><span class="p">,</span> <span class="n">LogisticRegression</span><span class="p">())])</span>
-</span><span id="__span-0-4"><span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><span class="n">model</span> <span class="o">=</span> <span class="n">Pipeline</span><span class="p">([(</span><span class="s2">"preprocessor"</span><span class="p">,</span> <span class="n">preprocessor</span><span class="p">),</span> <span class="p">(</span><span class="s2">"classifier"</span><span class="p">,</span> <span class="n">LogisticRegression</span><span class="p">())])</span>
+</span><span id="__span-0-2"><span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">)</span>
 </span></code></pre></div>
 <div class="admonition success">
 <p class="admonition-title">Success</p>
@@ -2098,8 +2096,8 @@ F_1 = 2 \cdot \frac{\text{Precision} \cdot \text{Recall}}{\text{Precision} + \te
 </span><span id="__span-0-4"><span class="n">y_proba</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict_proba</span><span class="p">(</span><span class="n">X_test</span><span class="p">)[:,</span> <span class="mi">1</span><span class="p">]</span>
 </span><span id="__span-0-5"><span class="nb">print</span><span class="p">(</span><span class="n">y_proba</span><span class="p">)</span>
 </span></code></pre></div>
-<p>[0 0 0 ... 0 0 0] </p>
-<p>[0.22137574 0.4796354  0.31816336 ... 0.12053082 0.24701948 0.11078592]</p>
+<p>[0 1 0 ... 0 0 0] </p>
+<p>[0.31190653 0.53650235 0.0502943  ... 0.20395268 0.18315897 0.22583383]</p>
 <h3 id="evaluate-our-predictions-against-the-test-set">Evaluate our predictions against the test set<a class="headerlink" href="#evaluate-our-predictions-against-the-test-set" title="Permanent link">&para;</a></h3>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><span class="n">accuracy</span> <span class="o">=</span> <span class="n">accuracy_score</span><span class="p">(</span><span class="n">y_test</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">)</span> <span class="o">*</span> <span class="mi">100</span>
 </span><span id="__span-0-2"><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Accuracy: </span><span class="si">{</span><span class="n">accuracy</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">%</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
@@ -2117,9 +2115,9 @@ F_1 = 2 \cdot \frac{\text{Precision} \cdot \text{Recall}}{\text{Precision} + \te
 </span><span id="__span-0-14"><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"AUC: </span><span class="si">{</span><span class="n">auc</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">%</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
 </span></code></pre></div>
 <p>Accuracy: 74.4%</p>
-<p>Precision: 59.2%</p>
-<p>Recall: 22.5%</p>
-<p>F1: 32.6%</p>
+<p>Precision: 60.6%</p>
+<p>Recall: 23.1%</p>
+<p>F1: 33.4%</p>
 <p>AUC: 71.5%</p>
 <details class="question" open="open">
 <summary>Assuming <strong>retention campaigns</strong> are cheap, which metrics are we the most interested in?</summary>
@@ -2182,10 +2180,10 @@ F_1 = 2 \cdot \frac{\text{Precision} \cdot \text{Recall}}{\text{Precision} + \te
 </span><span id="__span-0-40">        <span class="sa">f</span><span class="s2">"AUC </span><span class="si">{</span><span class="n">scores</span><span class="p">[</span><span class="s1">'auc'</span><span class="p">]</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2">"</span>
 </span><span id="__span-0-41">    <span class="p">)</span>
 </span></code></pre></div>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1">Logistic regression   accuracy 74.4% | precision 59.2% | recall 22.5% | F1 32.6% | AUC 71.5%
-</span><span id="__span-1-2">Random forest         accuracy 73.5% | precision 54.5% | recall 22.7% | F1 32.0% | AUC 70.2%
-</span><span id="__span-1-3">Decision tree         accuracy 73.4% | precision 55.6% | recall 16.9% | F1 26.0% | AUC 68.1%
-</span><span id="__span-1-4">K-nearest neighbors   accuracy 70.2% | precision 44.0% | recall 30.0% | F1 35.7% | AUC 63.9%
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1">Logistic regression   accuracy 74.4% | precision 60.6% | recall 23.1% | F1 33.4% | AUC 71.5%
+</span><span id="__span-1-2">Random forest         accuracy 73.5% | precision 56.1% | recall 22.0% | F1 31.6% | AUC 69.3%
+</span><span id="__span-1-3">Decision tree         accuracy 73.4% | precision 54.7% | recall 24.4% | F1 33.8% | AUC 68.9%
+</span><span id="__span-1-4">K-nearest neighbors   accuracy 70.1% | precision 44.2% | recall 28.7% | F1 34.8% | AUC 62.8%
 </span></code></pre></div>
 <h3 id="exercise_1">Exercise<a class="headerlink" href="#exercise_1" title="Permanent link">&para;</a></h3>
 <p>Change the decision tree's <code>max_depth</code> to 2 and then to 10. Compare its test-set recall and AUC with the original tree. Which setting would you recommend, and what might happen if the tree is too deep?</p>
