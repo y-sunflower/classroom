@@ -266,10 +266,8 @@ test_results = pl.DataFrame({
 })
 
 mistakes = test_results.filter(pl.col("actual") != pl.col("predicted"))
-if mistakes.is_empty():
-    print("No misclassified reviews in this split.")
-else:
-    print(mistakes.head(5))
+for row in mistakes.iter_rows():
+    print(row[0], f"\nmodel: {row[1]} VS actual: {row[2]}\n\n")
 ```
 
 - Is this mistake an obvious failure, or could the label be debatable?
