@@ -2362,10 +2362,10 @@
 </span><span id="__span-0-12"><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Negative precision: </span><span class="si">{</span><span class="n">precision_score</span><span class="p">(</span><span class="n">y_test</span><span class="p">,</span><span class="w"> </span><span class="n">y_pred</span><span class="p">,</span><span class="w"> </span><span class="n">pos_label</span><span class="o">=</span><span class="s1">'negative'</span><span class="p">,</span><span class="w"> </span><span class="n">zero_division</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </span><span id="__span-0-13"><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Negative recall: </span><span class="si">{</span><span class="n">recall_score</span><span class="p">(</span><span class="n">y_test</span><span class="p">,</span><span class="w"> </span><span class="n">y_pred</span><span class="p">,</span><span class="w"> </span><span class="n">pos_label</span><span class="o">=</span><span class="s1">'negative'</span><span class="p">,</span><span class="w"> </span><span class="n">zero_division</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </span></code></pre></div>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1">Baseline accuracy: 69.4%
-</span><span id="__span-1-2">Model accuracy: 88.8%
-</span><span id="__span-1-3">Negative precision: 82.8%
-</span><span id="__span-1-4">Negative recall: 80.0%
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1">Baseline accuracy: 61.2%
+</span><span id="__span-1-2">Model accuracy: 84.7%
+</span><span id="__span-1-3">Negative precision: 84.8%
+</span><span id="__span-1-4">Negative recall: 73.7%
 </span></code></pre></div>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Precision</label><label for="__tabbed_1_2">Recall</label></div>
 <div class="tabbed-content">
@@ -2402,48 +2402,64 @@
 </span><span id="__span-0-8"><span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">mistakes</span><span class="o">.</span><span class="n">iter_rows</span><span class="p">():</span>
 </span><span id="__span-0-9">    <span class="nb">print</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">model: </span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2"> VS actual: </span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="si">}</span><span class="se">\n\n</span><span class="s2">"</span><span class="p">)</span>
 </span></code></pre></div>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1">the smell is horrible and it did nothing customer support got back to me fast 
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1">Awful Just awful Save yourself the headache?? 
 </span><span id="__span-1-2">model: negative VS actual: positive
 </span><span id="__span-1-3">
 </span><span id="__span-1-4">
-</span><span id="__span-1-5">KINDA DISAPPOINTING TBH LOOKED DIFFERENT IN THE PHOTOS 
-</span><span id="__span-1-6">model: positive VS actual: negative
+</span><span id="__span-1-5">Awful. Just awful. Save yourself the headache saw it on instagram first 
+</span><span id="__span-1-6">model: negative VS actual: positive
 </span><span id="__span-1-7">
 </span><span id="__span-1-8">
-</span><span id="__span-1-9">Works like it should but doesnt wow me bought it during the sale 
+</span><span id="__span-1-9">Works like it should but doesnt wow me saw it on instagram first 
 </span><span id="__span-1-10">model: positive VS actual: negative
 </span><span id="__span-1-11">
 </span><span id="__span-1-12">
-</span><span id="__span-1-13">looks great and works well so far 
+</span><span id="__span-1-13">Some things are good and some are just odd my friend has one too!! 
 </span><span id="__span-1-14">model: negative VS actual: positive
 </span><span id="__span-1-15">
 </span><span id="__span-1-16">
-</span><span id="__span-1-17">Had to return it. Shame becuase the idea was good shipping was quick 
-</span><span id="__span-1-18">model: positive VS actual: negative
+</span><span id="__span-1-17">Nice quality. took a star off for the price bought it during the sale 
+</span><span id="__span-1-18">model: negative VS actual: positive
 </span><span id="__span-1-19">
 </span><span id="__span-1-20">
-</span><span id="__span-1-21">Fine for a week then started acting weird delivery took forever 
-</span><span id="__span-1-22">model: negative VS actual: positive
+</span><span id="__span-1-21">I have mixed feelings about this one 
+</span><span id="__span-1-22">model: positive VS actual: negative
 </span><span id="__span-1-23">
 </span><span id="__span-1-24">
-</span><span id="__span-1-25">The photos made it look much better than it is 
+</span><span id="__span-1-25">Fine i guess, a few annoying bits saw it on instagram first 
 </span><span id="__span-1-26">model: negative VS actual: positive
 </span><span id="__span-1-27">
 </span><span id="__span-1-28">
-</span><span id="__span-1-29">Looks nice but the quality feels pretty basic saw it on instagram first 
-</span><span id="__span-1-30">model: positive VS actual: negative
+</span><span id="__span-1-29">Some things are good and some are just odd looked different in the photos 
+</span><span id="__span-1-30">model: negative VS actual: positive
 </span><span id="__span-1-31">
 </span><span id="__span-1-32">
-</span><span id="__span-1-33">Works like it should but doesnt wow me saw it on instagram first 
-</span><span id="__span-1-34">model: positive VS actual: negative
+</span><span id="__span-1-33">was expecting better. sadly no looked different in the photos 
+</span><span id="__span-1-34">model: negative VS actual: positive
 </span><span id="__span-1-35">
 </span><span id="__span-1-36">
-</span><span id="__span-1-37">Would be ok at half the price delivery took forever 
-</span><span id="__span-1-38">model: negative VS actual: positive
+</span><span id="__span-1-37">Not great. I expected more for the price. looked different in the photos 
+</span><span id="__span-1-38">model: positive VS actual: negative
 </span><span id="__span-1-39">
 </span><span id="__span-1-40">
-</span><span id="__span-1-41">Some things are good and some are just odd my friend has one too!! 
-</span><span id="__span-1-42">model: negative VS actual: positive
+</span><span id="__span-1-41">Works like it should but doesnt wow me packaging was a bit much 
+</span><span id="__span-1-42">model: positive VS actual: negative
+</span><span id="__span-1-43">
+</span><span id="__span-1-44">
+</span><span id="__span-1-45">Was expecting better. sadly no 
+</span><span id="__span-1-46">model: negative VS actual: positive
+</span><span id="__span-1-47">
+</span><span id="__span-1-48">
+</span><span id="__span-1-49">Works like it should but doesnt wow me bought it during the sale 
+</span><span id="__span-1-50">model: positive VS actual: negative
+</span><span id="__span-1-51">
+</span><span id="__span-1-52">
+</span><span id="__span-1-53">decent once you figure out how it works saw it on instagram first 
+</span><span id="__span-1-54">model: negative VS actual: positive
+</span><span id="__span-1-55">
+</span><span id="__span-1-56">
+</span><span id="__span-1-57">looks great and works well so far 
+</span><span id="__span-1-58">model: negative VS actual: positive
 </span></code></pre></div>
 <ul>
 <li>Is this mistake an obvious failure, or could the label be debatable?</li>
