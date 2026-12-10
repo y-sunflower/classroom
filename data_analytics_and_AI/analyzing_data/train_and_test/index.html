@@ -2063,8 +2063,8 @@ F_1 = 2 \cdot \frac{\text{Precision} \cdot \text{Recall}}{\text{Precision} + \te
 </span><span id="__span-0-4"><span class="n">y_proba</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict_proba</span><span class="p">(</span><span class="n">X_test</span><span class="p">)[:,</span> <span class="mi">1</span><span class="p">]</span>
 </span><span id="__span-0-5"><span class="nb">print</span><span class="p">(</span><span class="n">y_proba</span><span class="p">)</span>
 </span></code></pre></div>
-<p>[0 0 1 ... 1 0 0] </p>
-<p>[0.30070805 0.23363194 0.69729978 ... 0.59889217 0.19039821 0.15389202]</p>
+<p>[0 0 0 ... 0 1 0] </p>
+<p>[0.18884664 0.44840787 0.2041938  ... 0.2842295  0.5498198  0.2207683 ]</p>
 <h3 id="evaluate-our-predictions-against-the-test-set">Evaluate our predictions against the test set<a class="headerlink" href="#evaluate-our-predictions-against-the-test-set" title="Permanent link">&para;</a></h3>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><span class="n">accuracy</span> <span class="o">=</span> <span class="n">accuracy_score</span><span class="p">(</span><span class="n">y_test</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">)</span> <span class="o">*</span> <span class="mi">100</span>
 </span><span id="__span-0-2"><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Accuracy: </span><span class="si">{</span><span class="n">accuracy</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">%</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
@@ -2081,11 +2081,11 @@ F_1 = 2 \cdot \frac{\text{Precision} \cdot \text{Recall}}{\text{Precision} + \te
 </span><span id="__span-0-13"><span class="n">auc</span> <span class="o">=</span> <span class="n">roc_auc_score</span><span class="p">(</span><span class="n">y_test</span><span class="p">,</span> <span class="n">y_proba</span><span class="p">)</span> <span class="o">*</span> <span class="mi">100</span>
 </span><span id="__span-0-14"><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"AUC: </span><span class="si">{</span><span class="n">auc</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">%</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
 </span></code></pre></div>
-<p>Accuracy: 74.3%</p>
-<p>Precision: 61.7%</p>
-<p>Recall: 21.6%</p>
-<p>F1: 32.0%</p>
-<p>AUC: 71.6%</p>
+<p>Accuracy: 75.4%</p>
+<p>Precision: 59.6%</p>
+<p>Recall: 24.0%</p>
+<p>F1: 34.2%</p>
+<p>AUC: 71.8%</p>
 <details class="question" open="open">
 <summary>Assuming <strong>retention campaigns</strong> are cheap, which metrics are we the most interested in?</summary>
 <p><span class="answer">We can use recall and AUC here, while the other metrics have medium to low value.</span></p>
@@ -2145,10 +2145,10 @@ F_1 = 2 \cdot \frac{\text{Precision} \cdot \text{Recall}}{\text{Precision} + \te
 </span><span id="__span-0-40">        <span class="sa">f</span><span class="s2">"AUC </span><span class="si">{</span><span class="n">scores</span><span class="p">[</span><span class="s1">'auc'</span><span class="p">]</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2">"</span>
 </span><span id="__span-0-41">    <span class="p">)</span>
 </span></code></pre></div>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1">Logistic regression   accuracy 74.3% | precision 61.7% | recall 21.6% | F1 32.0% | AUC 71.6%
-</span><span id="__span-1-2">Random forest         accuracy 73.8% | precision 57.9% | recall 23.3% | F1 33.3% | AUC 70.3%
-</span><span id="__span-1-3">Decision tree         accuracy 73.5% | precision 56.0% | recall 24.8% | F1 34.3% | AUC 69.9%
-</span><span id="__span-1-4">K-nearest neighbors   accuracy 71.2% | precision 47.9% | recall 30.9% | F1 37.5% | AUC 64.7%
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1">Logistic regression   accuracy 75.4% | precision 59.6% | recall 24.0% | F1 34.2% | AUC 71.8%
+</span><span id="__span-1-2">Random forest         accuracy 74.4% | precision 55.1% | recall 22.0% | F1 31.5% | AUC 69.6%
+</span><span id="__span-1-3">Decision tree         accuracy 74.4% | precision 56.6% | recall 17.5% | F1 26.7% | AUC 69.4%
+</span><span id="__span-1-4">K-nearest neighbors   accuracy 71.6% | precision 44.9% | recall 28.8% | F1 35.1% | AUC 62.7%
 </span></code></pre></div>
 <h3 id="exercise_1">Exercise<a class="headerlink" href="#exercise_1" title="Permanent link">&para;</a></h3>
 <p>Change the decision tree's <code>max_depth</code> to 2 and then to 10. Compare its test-set recall and AUC with the original tree. Which setting would you recommend, and what might happen if the tree is too deep?</p>
