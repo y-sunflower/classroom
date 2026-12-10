@@ -267,7 +267,7 @@ test_results = pl.DataFrame({
 
 mistakes = test_results.filter(pl.col("actual") != pl.col("predicted"))
 for row in mistakes.iter_rows():
-    print(row[0], f"\nmodel: {row[1]} VS actual: {row[2]}\n\n")
+    print(row[0], f"\nmodel: {row[1]} VS actual: {row[2]}\n")
 ```
 
 - Is this mistake an obvious failure, or could the label be debatable?
