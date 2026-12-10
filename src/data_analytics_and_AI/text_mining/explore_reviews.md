@@ -39,6 +39,19 @@ You can calculate a lot of things without understanding the data, but that's usu
 
 ### Example
 
+- Google Colab
+
+```python
+import polars as pl
+
+reviews = pl.read_csv("https://raw.githubusercontent.com/y-sunflower/classroom/refs/heads/main/src/data_analytics_and_AI/data/product_reviews.csv")
+
+for review in reviews.sample(5).to_dicts():
+    print(f"\n{review['rating']} stars: {review['review_text']}")
+````
+
+- Positron
+
 ```python exec="on" source="above" result="text" session="explore-reviews" workdir="src/data_analytics_and_AI/data"
 import polars as pl
 
