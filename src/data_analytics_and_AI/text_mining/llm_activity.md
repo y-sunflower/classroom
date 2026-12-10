@@ -30,7 +30,7 @@ The classifier has only two possible answers. For the LLM activity, we'll allow 
 
 ### Example
 
-In Positron, you can easily view the raw text by right-clicking on `review_challenge.csv` > `Open with` > `Text Editor`.
+In Positron, you can easily view the raw text by right-clicking on `review_challenge.csv` > `Open with` > `Text Editor` **OR** you can find it [here](https://raw.githubusercontent.com/y-sunflower/classroom/refs/heads/main/src/data_analytics_and_AI/data/review_challenge.csv).
 
 Copy this into a new conversation, followed by reviews **C01, C06, C09, C12, C17, and C19** from `review_challenge.csv`. This selection includes different kinds of sentiment:
 
@@ -180,7 +180,7 @@ print(comparison.select(
 
 ### Decision models
 
-[TypeSafe AI](https://typesafe.ai/) introduced **Jev**, its first **System One model**, on **September 15, 2026**. This is a very recent, advanced development with the potential to be a major step forward for AI automation: models designed to make fast, structured decisions that software can act on directly.
+[TypeSafe AI](https://typesafe.ai/) introduced **Jev**, its first **System One model**, on **September 2026**. This is a very recent, advanced development with the potential to be a major step forward for AI automation: models designed to make fast, structured decisions that software can act on directly.
 
 An LLM generates tokens, even when we ask it for CSV or JSON. Jev instead receives context and questions with predefined answer types, then returns **typed values and probabilities**. For our review exercise, that could mean choosing between `positive`, `negative`, and `mixed_or_unclear`, without generating a written response.
 
