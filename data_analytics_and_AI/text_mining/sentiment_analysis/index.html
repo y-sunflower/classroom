@@ -2363,9 +2363,9 @@
 </span><span id="__span-0-13"><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Negative recall: </span><span class="si">{</span><span class="n">recall_score</span><span class="p">(</span><span class="n">y_test</span><span class="p">,</span><span class="w"> </span><span class="n">y_pred</span><span class="p">,</span><span class="w"> </span><span class="n">pos_label</span><span class="o">=</span><span class="s1">'negative'</span><span class="p">,</span><span class="w"> </span><span class="n">zero_division</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </span></code></pre></div>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-1-1">Baseline accuracy: 69.4%
-</span><span id="__span-1-2">Model accuracy: 91.8%
-</span><span id="__span-1-3">Negative precision: 86.7%
-</span><span id="__span-1-4">Negative recall: 86.7%
+</span><span id="__span-1-2">Model accuracy: 88.8%
+</span><span id="__span-1-3">Negative precision: 82.8%
+</span><span id="__span-1-4">Negative recall: 80.0%
 </span></code></pre></div>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Precision</label><label for="__tabbed_1_2">Recall</label></div>
 <div class="tabbed-content">
@@ -2402,36 +2402,48 @@
 </span><span id="__span-0-8"><span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">mistakes</span><span class="o">.</span><span class="n">iter_rows</span><span class="p">():</span>
 </span><span id="__span-0-9">    <span class="nb">print</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">model: </span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2"> VS actual: </span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="si">}</span><span class="se">\n\n</span><span class="s2">"</span><span class="p">)</span>
 </span></code></pre></div>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1">Arrived late and the packaging was a mess shipping was quick 
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1">the smell is horrible and it did nothing customer support got back to me fast 
 </span><span id="__span-1-2">model: negative VS actual: positive
 </span><span id="__span-1-3">
 </span><span id="__span-1-4">
-</span><span id="__span-1-5">Fine i guess, a few annoying bits saw it on instagram first 
-</span><span id="__span-1-6">model: negative VS actual: positive
+</span><span id="__span-1-5">KINDA DISAPPOINTING TBH LOOKED DIFFERENT IN THE PHOTOS 
+</span><span id="__span-1-6">model: positive VS actual: negative
 </span><span id="__span-1-7">
 </span><span id="__span-1-8">
-</span><span id="__span-1-9">was expecting better. sadly no looked different in the photos 
-</span><span id="__span-1-10">model: negative VS actual: positive
+</span><span id="__span-1-9">Works like it should but doesnt wow me bought it during the sale 
+</span><span id="__span-1-10">model: positive VS actual: negative
 </span><span id="__span-1-11">
 </span><span id="__span-1-12">
-</span><span id="__span-1-13">Kinda disappointing tbh customer support got back to me fast 
-</span><span id="__span-1-14">model: positive VS actual: negative
+</span><span id="__span-1-13">looks great and works well so far 
+</span><span id="__span-1-14">model: negative VS actual: positive
 </span><span id="__span-1-15">
 </span><span id="__span-1-16">
-</span><span id="__span-1-17">Looks nice but the quality feels pretty basic 
-</span><span id="__span-1-18">model: negative VS actual: positive
+</span><span id="__span-1-17">Had to return it. Shame becuase the idea was good shipping was quick 
+</span><span id="__span-1-18">model: positive VS actual: negative
 </span><span id="__span-1-19">
 </span><span id="__span-1-20">
-</span><span id="__span-1-21">Some things are good and some are just odd saw it on instagram first 
-</span><span id="__span-1-22">model: positive VS actual: negative
+</span><span id="__span-1-21">Fine for a week then started acting weird delivery took forever 
+</span><span id="__span-1-22">model: negative VS actual: positive
 </span><span id="__span-1-23">
 </span><span id="__span-1-24">
-</span><span id="__span-1-25">Was expecting better. sadly no customer support got back to me fast 
-</span><span id="__span-1-26">model: positive VS actual: negative
+</span><span id="__span-1-25">The photos made it look much better than it is 
+</span><span id="__span-1-26">model: negative VS actual: positive
 </span><span id="__span-1-27">
 </span><span id="__span-1-28">
-</span><span id="__span-1-29">Was expecting better sadly no saw it on instagram first 
+</span><span id="__span-1-29">Looks nice but the quality feels pretty basic saw it on instagram first 
 </span><span id="__span-1-30">model: positive VS actual: negative
+</span><span id="__span-1-31">
+</span><span id="__span-1-32">
+</span><span id="__span-1-33">Works like it should but doesnt wow me saw it on instagram first 
+</span><span id="__span-1-34">model: positive VS actual: negative
+</span><span id="__span-1-35">
+</span><span id="__span-1-36">
+</span><span id="__span-1-37">Would be ok at half the price delivery took forever 
+</span><span id="__span-1-38">model: negative VS actual: positive
+</span><span id="__span-1-39">
+</span><span id="__span-1-40">
+</span><span id="__span-1-41">Some things are good and some are just odd my friend has one too!! 
+</span><span id="__span-1-42">model: negative VS actual: positive
 </span></code></pre></div>
 <ul>
 <li>Is this mistake an obvious failure, or could the label be debatable?</li>
@@ -2455,16 +2467,28 @@
 <p>Let's now use 24 fictional challenge reviews written for this activity. Click <strong>Download data</strong> in the table below and save <code>review_challenge.csv</code> in your Positron project folder.</p>
 <p><csv-table src="../../data/review_challenge.csv" caption="Customer reviews" page-size="6" download="review_challenge.csv"></csv-table></p>
 <h3 id="example_5">Example<a class="headerlink" href="#example_5" title="Permanent link">&para;</a></h3>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><span class="n">challenge</span> <span class="o">=</span> <span class="n">pl</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"review_challenge.csv"</span><span class="p">)</span>
-</span><span id="__span-0-2"><span class="n">challenge</span> <span class="o">=</span> <span class="n">challenge</span><span class="o">.</span><span class="n">with_columns</span><span class="p">(</span>
-</span><span id="__span-0-3">    <span class="n">prediction</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">challenge</span><span class="p">[</span><span class="s2">"review_text"</span><span class="p">]</span><span class="o">.</span><span class="n">to_list</span><span class="p">())</span>
-</span><span id="__span-0-4"><span class="p">)</span>
-</span><span id="__span-0-5">
-</span><span id="__span-0-6"><span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">challenge</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span><span class="o">.</span><span class="n">to_dicts</span><span class="p">():</span>
-</span><span id="__span-0-7">    <span class="nb">print</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"review_id"</span><span class="p">],</span> <span class="s2">"Prediction:"</span><span class="p">,</span> <span class="n">row</span><span class="p">[</span><span class="s2">"prediction"</span><span class="p">])</span>
-</span><span id="__span-0-8">    <span class="nb">print</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"review_text"</span><span class="p">],</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+<ul>
+<li>Google golab:</li>
+</ul>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><span class="kn">import</span><span class="w"> </span><span class="nn">polars</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pl</span>
+</span><span id="__span-1-2">
+</span><span id="__span-1-3"><span class="n">challenge</span> <span class="o">=</span> <span class="n">pl</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"https://raw.githubusercontent.com/y-sunflower/classroom/refs/heads/main/src/data_analytics_and_AI/data/review_challenge.csv"</span><span class="p">)</span>
 </span></code></pre></div>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1">C01 Prediction: positive
+<ul>
+<li>Positron</li>
+</ul>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><span class="kn">import</span><span class="w"> </span><span class="nn">polars</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pl</span>
+</span><span id="__span-0-2">
+</span><span id="__span-0-3"><span class="n">challenge</span> <span class="o">=</span> <span class="n">pl</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"review_challenge.csv"</span><span class="p">)</span>
+</span><span id="__span-0-4"><span class="n">challenge</span> <span class="o">=</span> <span class="n">challenge</span><span class="o">.</span><span class="n">with_columns</span><span class="p">(</span>
+</span><span id="__span-0-5">    <span class="n">prediction</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">challenge</span><span class="p">[</span><span class="s2">"review_text"</span><span class="p">]</span><span class="o">.</span><span class="n">to_list</span><span class="p">())</span>
+</span><span id="__span-0-6"><span class="p">)</span>
+</span><span id="__span-0-7">
+</span><span id="__span-0-8"><span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">challenge</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span><span class="o">.</span><span class="n">to_dicts</span><span class="p">():</span>
+</span><span id="__span-0-9">    <span class="nb">print</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"review_id"</span><span class="p">],</span> <span class="s2">"Prediction:"</span><span class="p">,</span> <span class="n">row</span><span class="p">[</span><span class="s2">"prediction"</span><span class="p">])</span>
+</span><span id="__span-0-10">    <span class="nb">print</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"review_text"</span><span class="p">],</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1">C01 Prediction: negative
 </span><span id="__span-1-2">The refill arrived intact, clicks straight into the dispenser, and saves me a trip to the shop. Already ordered the next one. 
 </span><span id="__span-1-3">
 </span><span id="__span-1-4">C02 Prediction: positive

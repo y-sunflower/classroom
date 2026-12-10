@@ -2100,15 +2100,15 @@
 </span><span id="__span-0-5"><span class="k">for</span> <span class="n">review</span> <span class="ow">in</span> <span class="n">reviews</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span><span class="o">.</span><span class="n">to_dicts</span><span class="p">():</span>
 </span><span id="__span-0-6">    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="si">{</span><span class="n">review</span><span class="p">[</span><span class="s1">'rating'</span><span class="p">]</span><span class="si">}</span><span class="s2"> stars: </span><span class="si">{</span><span class="n">review</span><span class="p">[</span><span class="s1">'review_text'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </span></code></pre></div>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1">3 stars: I have mixed feelings about this one
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1">5 stars: Not terrible but definitely not buying again bought it during the sale
 </span><span id="__span-1-2">
-</span><span id="__span-1-3">2 stars: It technically works but i dont like using it
+</span><span id="__span-1-3">5 stars: I use it constantly and it still looks brand new
 </span><span id="__span-1-4">
-</span><span id="__span-1-5">4 stars: NICE QUALITY. TOOK A STAR OFF FOR THE PRICE
+</span><span id="__span-1-5">3 stars: could be better but could be worse packaging was a bit much
 </span><span id="__span-1-6">
-</span><span id="__span-1-7">5 stars: Best purchase ive made in months, hands down
+</span><span id="__span-1-7">5 stars: Exceeded every expectation by a mile
 </span><span id="__span-1-8">
-</span><span id="__span-1-9">3 stars: It does the job. Nothing special.
+</span><span id="__span-1-9">1 stars: Absolute rubbish. Fell apart after two days.
 </span></code></pre></div>
 <p><code>.to_dicts()</code> turns the rows into Python dictionaries, so we can print the full sentences without the table cutting them off.</p>
 <h2 id="prepare-a-text-column">Prepare a text column<a class="headerlink" href="#prepare-a-text-column" title="Permanent link">&para;</a></h2>
@@ -2159,11 +2159,11 @@
 </span></code></pre></div>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-1-1">Reviews mentioning packaging: 134
 </span><span id="__span-1-2">
-</span><span id="__span-1-3">"Love the design one small issue with the packaging"
-</span><span id="__span-1-4">"Could be better but could be worse packaging was a bit much"
-</span><span id="__span-1-5">"Average product average price average experience packaging was a bit much"
-</span><span id="__span-1-6">"This is SO good why did i wait so long packaging was a bit much"
-</span><span id="__span-1-7">"Arrived late and the packaging was a mess"
+</span><span id="__span-1-3">"love the design, one small issue with the packaging"
+</span><span id="__span-1-4">"Fine i guess, a few annoying bits packaging was a bit much"
+</span><span id="__span-1-5">"Arrived late and the packaging was a mess packaging was a bit much"
+</span><span id="__span-1-6">"Best thing ever. I tell everyone about it packaging was a bit much"
+</span><span id="__span-1-7">"Love the design, one small issue with the packaging"
 </span></code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
