@@ -48,7 +48,7 @@ reviews = pl.read_csv("https://raw.githubusercontent.com/y-sunflower/classroom/r
 
 for review in reviews.sample(5).to_dicts():
     print(f"\n{review['rating']} stars: {review['review_text']}")
-````
+```
 
 - Positron
 
