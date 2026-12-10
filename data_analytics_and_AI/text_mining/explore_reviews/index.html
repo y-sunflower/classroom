@@ -2100,15 +2100,15 @@
 </span><span id="__span-0-5"><span class="k">for</span> <span class="n">review</span> <span class="ow">in</span> <span class="n">reviews</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span><span class="o">.</span><span class="n">to_dicts</span><span class="p">():</span>
 </span><span id="__span-0-6">    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="si">{</span><span class="n">review</span><span class="p">[</span><span class="s1">'rating'</span><span class="p">]</span><span class="si">}</span><span class="s2"> stars: </span><span class="si">{</span><span class="n">review</span><span class="p">[</span><span class="s1">'review_text'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </span></code></pre></div>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1">5 stars: Love love love it works like a dream
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1">4 stars: pretty impressed tbh packaging was a bit much
 </span><span id="__span-1-2">
-</span><span id="__span-1-3">5 stars: Genuinely life changing for my morning routine
+</span><span id="__span-1-3">5 stars: Best thing ever. I tell everyone about it
 </span><span id="__span-1-4">
-</span><span id="__span-1-5">1 stars: NOT AS DESCRIBED AT ALL SERIOUSLY DISAPPOINTING SHIPPING WAS QUICK
+</span><span id="__span-1-5">3 stars: could be better but could be worse
 </span><span id="__span-1-6">
-</span><span id="__span-1-7">5 stars: The photos made it look much better than it is my friend has one too
+</span><span id="__span-1-7">5 stars: this is so good why did i wait so long
 </span><span id="__span-1-8">
-</span><span id="__span-1-9">2 stars: Useful enough though the instructions were confusing
+</span><span id="__span-1-9">3 stars: I have mixed feelings about this one
 </span></code></pre></div>
 <p><code>.to_dicts()</code> turns the rows into Python dictionaries, so we can print the full sentences without the table cutting them off.</p>
 <h2 id="prepare-a-text-column">Prepare a text column<a class="headerlink" href="#prepare-a-text-column" title="Permanent link">&para;</a></h2>
@@ -2159,11 +2159,11 @@
 </span></code></pre></div>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-1-1">Reviews mentioning packaging: 134
 </span><span id="__span-1-2">
-</span><span id="__span-1-3">"broke the first time i used it lol packaging was a bit much"
-</span><span id="__span-1-4">"Good product, instructions could be clearer packaging was a bit much"
-</span><span id="__span-1-5">"paid for quality got dollar store junk packaging was a bit much"
-</span><span id="__span-1-6">"Love the design, one small issue with the packaging"
-</span><span id="__span-1-7">"SOME THINGS ARE GOOD AND SOME ARE JUST ODD PACKAGING WAS A BIT MUCH"
+</span><span id="__span-1-3">"Love the design, one small issue with the packaging shipping was quick"
+</span><span id="__span-1-4">"Bought one for my sister too packaging was a bit much"
+</span><span id="__span-1-5">"love the design, one small issue with the packaging"
+</span><span id="__span-1-6">"Arrived late and the packaging was a mess"
+</span><span id="__span-1-7">"paid for quality got dollar store junk packaging was a bit much"
 </span></code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
