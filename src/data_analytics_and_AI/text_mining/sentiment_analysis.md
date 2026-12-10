@@ -295,7 +295,19 @@ Let's now use 24 fictional challenge reviews written for this activity. Click **
 
 ### Example
 
+- Google golab:
+
+```python
+import polars as pl
+
+challenge = pl.read_csv("https://raw.githubusercontent.com/y-sunflower/classroom/refs/heads/main/src/data_analytics_and_AI/data/review_challenge.csv")
+```
+
+- Positron
+
 ```python exec="on" source="above" result="text" session="review-model" workdir="src/data_analytics_and_AI/data"
+import polars as pl
+
 challenge = pl.read_csv("review_challenge.csv")
 challenge = challenge.with_columns(
     prediction = model.predict(challenge["review_text"].to_list())
