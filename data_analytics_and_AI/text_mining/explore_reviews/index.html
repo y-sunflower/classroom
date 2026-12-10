@@ -16,7 +16,7 @@
       
       
       
-        <link rel="prev" href="../../analyzing_data/production_model/">
+        <link rel="prev" href="../../analyzing_data/train_and_test/">
       
       
         <link rel="next" href="../sentiment_analysis/">
@@ -873,8 +873,6 @@
       
         
       
-        
-      
     
     
     
@@ -999,35 +997,6 @@
     
   
   Train & test
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../analyzing_data/production_model/" class="md-nav__link">
-        
-  
-  
-    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-brain-circuit" viewBox="0 0 24 24"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M9 13a4.5 4.5 0 0 0 3-4M6.003 5.125A3 3 0 0 0 6.401 6.5M3.477 10.896a4 4 0 0 1 .585-.396M6 18a4 4 0 0 1-1.967-.516M12 13h4M12 18h6a2 2 0 0 1 2 2v1M12 8h8M16 8V5a2 2 0 0 1 2-2"/><circle cx="16" cy="13" r=".5"/><circle cx="18" cy="3" r=".5"/><circle cx="20" cy="21" r=".5"/><circle cx="20" cy="8" r=".5"/></svg>
-  
-  <span class="md-ellipsis">
-    
-  
-  Production model
 
     
   </span>
@@ -2118,15 +2087,15 @@
 </span><span id="__span-0-5"><span class="k">for</span> <span class="n">review</span> <span class="ow">in</span> <span class="n">reviews</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span><span class="o">.</span><span class="n">to_dicts</span><span class="p">():</span>
 </span><span id="__span-0-6">    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="si">{</span><span class="n">review</span><span class="p">[</span><span class="s1">'rating'</span><span class="p">]</span><span class="si">}</span><span class="s2"> stars: </span><span class="si">{</span><span class="n">review</span><span class="p">[</span><span class="s1">'review_text'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </span></code></pre></div>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1">3 stars: It does the job Nothing special
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1">5 stars: Finally something that actually works
 </span><span id="__span-1-2">
-</span><span id="__span-1-3">3 stars: works like it should but doesnt wow me
+</span><span id="__span-1-3">4 stars: I reach for this all the time now
 </span><span id="__span-1-4">
-</span><span id="__span-1-5">4 stars: i reach for this all the time now
+</span><span id="__span-1-5">3 stars: Decent once you figure out how it works looked different in the photos
 </span><span id="__span-1-6">
-</span><span id="__span-1-7">3 stars: Some things are good and some are just odd
+</span><span id="__span-1-7">3 stars: I have mixed feelings about this one
 </span><span id="__span-1-8">
-</span><span id="__span-1-9">5 stars: Works like it should but doesnt wow me bought it during the sale
+</span><span id="__span-1-9">4 stars: REALLY USEFUL AND NICER THAN I EXPECTED.
 </span></code></pre></div>
 <p><code>.to_dicts()</code> turns the rows into Python dictionaries, so we can print the full sentences without the table cutting them off.</p>
 <h2 id="prepare-a-text-column">Prepare a text column<a class="headerlink" href="#prepare-a-text-column" title="Permanent link">&para;</a></h2>
@@ -2177,11 +2146,11 @@
 </span></code></pre></div>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-1-1">Reviews mentioning packaging: 134
 </span><span id="__span-1-2">
-</span><span id="__span-1-3">"Would be ok at half the price packaging was a bit much"
-</span><span id="__span-1-4">"Works perfectly for what I needed packaging was a bit much"
-</span><span id="__span-1-5">"Average product average price average experience packaging was a bit much"
-</span><span id="__span-1-6">"Love love love it. works like a dream packaging was a bit much"
-</span><span id="__span-1-7">"Really useful and nicer than I expected. packaging was a bit much"
+</span><span id="__span-1-3">"Arrived late and the packaging was a mess packaging was a bit much"
+</span><span id="__span-1-4">"Love the design, one small issue with the packaging delivery took forever"
+</span><span id="__span-1-5">"I use it just dont love it packaging was a bit much"
+</span><span id="__span-1-6">"Love the design, one small issue with the packaging"
+</span><span id="__span-1-7">"Arrived late and the packaging was a mess"
 </span></code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
@@ -2364,7 +2333,7 @@
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../../analyzing_data/production_model/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Production model">
+          <a href="../../analyzing_data/train_and_test/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Train &amp; test">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
@@ -2374,7 +2343,7 @@
                 Previous
               </span>
               <div class="md-ellipsis">
-                Production model
+                Train & test
               </div>
             </div>
           </a>
