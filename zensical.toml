@@ -38,6 +38,7 @@ nav = [
     ] },
     { "Evaluation" = [
       { "Assessment" = "data_analytics_and_AI/evaluation/assessment.md" },
+      { "Assessment answers" = "data_analytics_and_AI/evaluation/assessment_answers.md" },
     ] },
   ] },
 ]
