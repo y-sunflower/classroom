@@ -44,8 +44,6 @@ Each assessment contains a selection of these questions in a different order. Fi
 
     Summary statistics can hide important patterns in the data
 
-    Also accepted: Different datasets with the same mean produce the same chart
-
 !!! note "A product review says, 'Great, another broken bottle.' Why might a simple positive/negative word counter fail?"
 
     It may miss context such as sarcasm
